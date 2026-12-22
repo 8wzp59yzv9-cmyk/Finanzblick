@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob:; style-src 'unsafe-inline'; worker-src blob:; connect-src blob:; media-src blob:; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Finanzblick 9.1 – Stimmenlabor</title>
+<style>
+:root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#333b32;background:#f2eee3}*{box-sizing:border-box}body{margin:0;padding:24px max(16px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}main{max-width:970px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}a{color:#405b50;font-weight:650}h1{font-size:clamp(25px,4vw,36px);margin:0}h2{font-size:19px;margin:0 0 10px}p{line-height:1.55;margin:6px 0 12px}.card{background:#fbf9f2;border:1px solid #d5ccbb;border-radius:18px;padding:18px;margin:12px 0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:#6e7065;font-size:14px}.status{padding:12px;background:#e6eadf;border-radius:10px;line-height:1.45;overflow-wrap:anywhere}button,input,select{font:inherit}button,.pick{border:1px solid #c9c4b5;background:#f2eee3;color:#303b32;padding:12px 15px;border-radius:11px;font-weight:650;cursor:pointer;min-height:44px}button.primary,.pick{background:#405b50;color:white;border-color:#405b50}button:disabled,select:disabled{opacity:.5;cursor:default}input[type=file]{max-width:100%;margin:12px 0}select{border:1px solid #c8c0b0;padding:10px;border-radius:8px;background:#fffdf7;min-height:44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.voice{border:1px solid #d4cbbb;border-radius:12px;padding:14px;background:#f8f5ed}.voice strong{display:block;color:#405b50;margin-bottom:7px}.voice label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}.voice select,.voice button{width:100%}.voice button{margin-top:10px}audio{width:100%;margin-top:12px}.metric{font-size:15px;min-height:45px}.error{background:#f9e3dd;color:#843c32}.good{color:#355a45}.hidden,[hidden]{display:none!important}.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}footer{margin-top:24px}
+</style></head><body><main>
+<header><div><h1>Stimmenlabor</h1><p class="muted">Finanzblick 9.1 · Lokaler neuronaler Sprachtest</p></div><a href="./index.html">← Finance Office</a></header>
+<section class="card"><h2>1. Stimmenpaket installieren</h2><p>Wähle die entpackte Datei <b>Finanzblick_Stimmenpaket.fbvoice</b> von deinem iPad aus. Alle Modell- und Programmdateien bleiben auf dem Gerät. Dieses Labor liest keine Buchungen, Namen, Gehälter oder sonstigen Finanzdaten.</p><input id="pack" type="file" accept=".fbvoice,application/octet-stream">
+<div class="row"><button id="loadSaved" disabled>Gespeichertes Paket laden</button><button id="remove" disabled>Lokales Paket löschen</button><button id="cancel" disabled>Abbrechen</button></div><p class="status" id="status" role="status" aria-live="polite">Noch kein Stimmenmodell geladen.</p><p class="muted" id="stored">Prüfe lokalen Sprachspeicher …</p></section>
+<section class="card"><h2>2. Stimmen ausprobieren</h2><p>Das Modell bietet 236 Sprecher-IDs. Die fünf Startwerte sind bewusst nur Vorschläge; teste und wähle deine persönlichen Favoriten. Die Hörproben werden bei jedem Klick neu berechnet.</p>
+<div class="row"><label for="variant">Beispielsatz</label><select id="variant" disabled><option value="0">Begrüßung</option><option value="1">Unterlagen</option><option value="2">Rückmeldung</option><option value="3">Büroalltag</option><option value="4">Zusammenfassung</option></select></div>
+<div class="grid" id="agents"></div><p class="metric" id="metric" role="status"></p><audio id="audio" controls hidden></audio><p class="muted" id="audioHint" hidden>Auf Wiedergabe tippen. Das Audiosignal wurde gerade lokal erzeugt.</p></section>
+<section class="card"><h2>3. Offline-Test</h2><p>Wenn die Engine geladen ist, deaktiviere WLAN und Mobilfunk oder aktiviere den Flugmodus. Wähle einen anderen Beispielsatz und erzeuge eine neue Hörprobe. Erst wenn die neue Datei hörbar ist, ist der Offline-Test auf deinem iPad bestanden.</p><p id="online" class="status"></p><p class="muted">Die Laufzeitmessung zeigt Erzeugungsdauer und Audiolänge. Ein Faktor unter 1 bedeutet schneller als Echtzeit. Beim Test bleibt das 3D-Büro geschlossen, um die Sprachengine zunächst getrennt zu prüfen.</p></section>
+<footer class="muted">Piper German MLS (236 Sprecher) · ONNX Runtime Web 1.17.3 · eSpeak NG. Mitgelieferte Lizenz- und Quelleninformationen befinden sich im Stimmenpaket. Keine externe Sprach-API. Finanzbesprechungen verwenden in dieser Testversion weiterhin die bisherigen Apple-Stimmen.</footer>
+</main><script id="workerSource" type="text/plain">
+'use strict';
+const expected={"ort.wasm.min.js":{"offset":0,"size":145070,"sha256":"654435ead2d823e56d5893ec53be49f6ddb7e827096561aae63501071470cf23"},"ort-wasm-simd.wasm":{"offset":145070,"size":10551547,"sha256":"6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"},"ort-wasm.wasm":{"offset":10696617,"size":9726745,"sha256":"969afd00c79afead28a90b6acd01bd64abe4b5ac8bc9650c3dee3aefc6e0cea6"},"piper_phonemize.js":{"offset":20423362,"size":120714,"sha256":"fef0c2fc442d24fdef5c7c7cc37d5da2314407640fe11ab1bfe347c723dff19b"},"piper_phonemize.wasm":{"offset":20544076,"size":635212,"sha256":"b777cd107a91d2bcc6a1ea46f2c26a662a7407394fe84589198aeaa83dd7a9d6"},"piper_phonemize.data":{"offset":21179288,"size":18077249,"sha256":"29f1025eb23a5b5c192cd14a6efbce4509402ff265405072ee6f7d1a09b78f8c"},"de_DE-mls-medium.onnx.json":{"offset":39256537,"size":8948,"sha256":"b0af1c89ddfdc72d32e015729b0e89b99eec13c2c8caa1db7488d98e9e570b40"},"de_DE-mls-medium.onnx":{"offset":39265485,"size":76961079,"sha256":"69cd1d2aa5a35839a518966fcc4924b5f93e5f8c948ed0752b1a616ad53f65bf"}};
+let engine=null,config=null,phon=null,pack=null,ready=false,busy=false,urls=[];
+const checkpoint=(text)=>postMessage({type:'progress',text});
+const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
+const originalFetch=self.fetch.bind(self);
+self.fetch=(url,opts)=>{const u=typeof url==='string'?url:(url?.url||url?.href);if(!String(u).startsWith('blob:'))return Promise.reject(new Error('Netzwerkzugriff blockiert'));return originalFetch(url,opts);};
+function blobURL(buffer,mime){const u=URL.createObjectURL(new Blob([buffer],{type:mime}));urls.push(u);return u;}
+async function unpack(file){
+ const h=await file.slice(0,12).arrayBuffer(),d=new DataView(h),magic=new TextDecoder().decode(h.slice(0,8));
+ if(magic!=='FBVOICE1')throw Error('Kein Stimmenpaket im FBVOICE1-Format.');
+ const len=d.getUint32(8,true);if(len<100||len>20000)throw Error('Ungültiger Paketkopf.');
+ const obj=JSON.parse(await file.slice(12,12+len).text());
+ if(obj.version!==1)throw Error('Nicht unterstützte Paketversion.');
+ for(const [name,e] of Object.entries(expected)){const a=obj.entries?.[name];if(!a||a.size!==e.size||a.offset!==e.offset||a.sha256!==e.sha256||12+len+e.offset+e.size>file.size)throw Error('Paketdatei fehlt oder passt nicht: '+name);}
+ pack={file,base:12+len};
+}
+async function asset(name){
+ const e=expected[name];if(!e)throw Error('Unbekannte Ressource.');
+ const b=await pack.file.slice(pack.base+e.offset,pack.base+e.offset+e.size).arrayBuffer();
+ if(hex(await crypto.subtle.digest('SHA-256',b))!==e.sha256)throw Error('Integritätsprüfung fehlgeschlagen: '+name);
+ return b;
+}
+async function init(file){
+ const t=performance.now();checkpoint('Paket wird validiert …');await unpack(file);
+ checkpoint('Lade ONNX-Laufzeit …');
+ const js=await asset('ort.wasm.min.js');importScripts(blobURL(js,'text/javascript'));
+ ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+ ort.env.wasm.wasmPaths={'ort-wasm-simd.wasm':blobURL(await asset('ort-wasm-simd.wasm'),'application/wasm'),'ort-wasm.wasm':blobURL(await asset('ort-wasm.wasm'),'application/wasm')};
+ checkpoint('Lade deutsche Aussprache …');
+ importScripts(blobURL(await asset('piper_phonemize.js'),'text/javascript'));
+ const data=await asset('piper_phonemize.data'),wasm=await asset('piper_phonemize.wasm');let lines=[];
+ const mod=await createPiperPhonemize({wasmBinary:new Uint8Array(wasm),getPreloadedPackage:()=>data,print:line=>{try{lines.push(JSON.parse(line));}catch{}},printErr:line=>{if(line)console.debug('phonemize:',line);}});
+ phon=text=>{lines=[];const rc=mod.callMain(['--espeak_data','/espeak-ng-data','--language','de','--input',JSON.stringify([{text}])]);if(rc!==0||!lines[0]?.phoneme_ids?.length)throw Error('Aussprache konnte nicht erzeugt werden.');return lines[0].phoneme_ids;};
+ config=JSON.parse(new TextDecoder().decode(await asset('de_DE-mls-medium.onnx.json')));
+ checkpoint('Neuronales Modell wird geladen (77 MB) …');
+ let model=await asset('de_DE-mls-medium.onnx');
+ engine=await ort.InferenceSession.create(model,{executionProviders:['wasm'],graphOptimizationLevel:'all'});model=null;
+ ready=true;postMessage({type:'ready',ms:performance.now()-t,count:config.num_speakers,rate:config.audio.sample_rate});
+}
+const texts=[
+ 'Guten Morgen. Ich begrüße das Team zur heutigen Besprechung.',
+ 'Ich habe mir die Unterlagen angesehen und möchte zwei Punkte genauer erläutern.',
+ 'Danke für die Rückmeldung. Wir können jetzt zum nächsten Thema übergehen.',
+ 'Die Sonne scheint. Das Büro ist ruhig und wir konzentrieren uns auf unsere Arbeit.',
+ 'Ich fasse die Ergebnisse zusammen. Anschließend besprechen wir die nächsten Schritte.'
+];
+async function synth(id,variant){
+ if(!ready||!engine)throw Error('Sprachmodell ist noch nicht bereit.');
+ if(!Number.isInteger(id)||id<0||id>=config.num_speakers||!Number.isInteger(variant)||variant<0||variant>=texts.length)throw Error('Ungültiger Test.');
+ const t=performance.now(),ids=phon(texts[variant]),end=config.phoneme_id_map['$'][0],seq=[];let acc=[];
+ for(const x of ids){acc.push(x);if(x===end){seq.push(acc);acc=[];}}if(acc.length)seq.push(acc);
+ const chunks=[];for(const ids of seq){const out=await engine.run({input:new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(ids.length)),[1]),scales:new ort.Tensor('float32',Float32Array.of(config.inference.noise_scale,config.inference.length_scale,config.inference.noise_w),[3]),sid:new ort.Tensor('int64',BigInt64Array.of(BigInt(id)),[1])});
+  chunks.push(out.output.data.slice());}
+ const n=chunks.reduce((a,b)=>a+b.length,0);if(!n)throw Error('Leeres Audio.');const pcm=new Float32Array(n);let off=0;for(const c of chunks){pcm.set(c,off);off+=c.length;}
+ if(!pcm.some(v=>Math.abs(v)>.001))throw Error('Kein hörbares Signal erzeugt.');
+ const rate=config.audio.sample_rate,b=new ArrayBuffer(44+2*n),d=new DataView(b);const str=(i,s)=>[...s].forEach((c,j)=>d.setUint8(i+j,c.charCodeAt(0)));str(0,'RIFF');d.setUint32(4,b.byteLength-8,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,pcm[i]))*32767),true);
+ postMessage({type:'audio',id,variant,ms:performance.now()-t,duration:n/rate,wav:b},[b]);
+}
+onmessage=async({data})=>{if(busy)return;busy=true;try{if(data.type==='init')await init(data.file);else if(data.type==='synth')await synth(data.id,data.variant);}catch(e){postMessage({type:'error',stage:data.type,text:String(e?.message||e)});}finally{busy=false;}};
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const agents=[['ATLAS',0],['VEGA',1],['NEXUS',2],['ORION',3],['SENTINEL',4]],buttons=[],selects=[];
+let worker=null,ready=false,busy=false,storedFile=null,selectedFile=null,workerURL=null,audioURL=null,activeAgent='',op=0,db=null;
+function status(text,bad=false){$('status').textContent=text;$('status').classList.toggle('error',bad);}
+function state(){for(const b of buttons)b.disabled=!ready||busy;for(const s of selects)s.disabled=!ready||busy;$('variant').disabled=!ready||busy;$('pack').disabled=busy;$('loadSaved').disabled=!storedFile||busy;$('remove').disabled=!storedFile||busy;$('cancel').disabled=!worker;}
+for(const [name,id] of agents){const el=document.createElement('div');el.className='voice';const h=document.createElement('strong');h.textContent=name;const label=document.createElement('label');label.textContent='Sprecher-ID';const select=document.createElement('select');select.setAttribute('aria-label',name+' Sprecher-ID');for(let i=0;i<236;i++){const o=document.createElement('option');o.value=i;o.textContent='Stimme '+(i+1);select.append(o);}select.value=id;const b=document.createElement('button');b.textContent='Hörprobe erzeugen';b.onclick=()=>synth(name,Number(select.value));el.append(h,label,select,b);$('agents').append(el);selects.push(select);buttons.push(b);}
+function online(){$('online').textContent=navigator.onLine?'Browser meldet: online. Für den Offline-Test Flugmodus aktivieren.':'Browser meldet: offline. Jetzt eine neue Hörprobe erzeugen.';}
+addEventListener('online',online);addEventListener('offline',online);online();
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('finanzblick_stimmenlabor_91',1);r.onupgradeneeded=()=>r.result.createObjectStore('voice');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function dbGet(){return new Promise((resolve,reject)=>{const r=db.transaction('voice').objectStore('voice').get('pack');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
+function dbSet(file){return new Promise((resolve,reject)=>{const t=db.transaction('voice','readwrite');if(file)t.objectStore('voice').put(file,'pack');else t.objectStore('voice').delete('pack');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}
+async function storage(){try{db=await openDB();storedFile=await dbGet();$('stored').textContent=storedFile?'Lokales Paket gespeichert. Kein erneuter Import nötig.':'Kein Paket im lokalen Sprachspeicher.';}catch{$('stored').textContent='Lokale Speicherung momentan nicht verfügbar. Import pro Sitzung möglich.';}state();}
+function stop(){op++;if(worker)worker.terminate();worker=null;if(workerURL)URL.revokeObjectURL(workerURL);workerURL=null;ready=false;busy=false;state();}
+function init(file){stop();if(!file)return;const ticket=op;selectedFile=file;busy=true;ready=false;state();status('Stimmenpaket wird lokal geöffnet …');try{
+ workerURL=URL.createObjectURL(new Blob([$('workerSource').textContent],{type:'text/javascript'}));worker=new Worker(workerURL);
+ worker.onmessage=async e=>{if(ticket!==op)return;const m=e.data;if(m.type==='progress')status(m.text);else if(m.type==='ready'){ready=true;busy=false;status('Engine bereit · '+m.count+' Sprecher · geladen in '+(m.ms/1000).toFixed(1)+' s');state();if(db&&!storedFile){try{await dbSet(file);storedFile=file;$('stored').textContent='Stimmenpaket lokal gespeichert. Du kannst es beim nächsten Start wieder laden.';}catch{$('stored').textContent='Speicherung fehlgeschlagen. Für diese Sitzung funktioniert die Engine trotzdem.';}state();}}else if(m.type==='audio'){busy=false;state();if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(new Blob([m.wav],{type:'audio/wav'}));$('audio').src=audioURL;$('audio').hidden=false;$('audioHint').hidden=false;const factor=m.ms/1000/m.duration;$('metric').textContent=activeAgent+' · Stimme '+(m.id+1)+' · Erzeugung '+(m.ms/1000).toFixed(2)+' s · Audio '+m.duration.toFixed(2)+' s · Echtzeitfaktor '+factor.toFixed(2)+(navigator.onLine?'':' · offline erzeugt');status('Hörprobe fertig. Tippe auf Wiedergabe.');}else if(m.type==='error'){if(m.stage==='init')stop();else{busy=false;state();}status(m.text,true);}};
+ worker.onerror=e=>{if(ticket!==op)return;stop();status('Worker konnte nicht ausgeführt werden: '+(e.message||'Unbekannter Fehler'),true);};
+ worker.postMessage({type:'init',file});
+ }catch(e){stop();status(String(e.message||e),true);}}
+function synth(name,id){if(!ready||busy)return;activeAgent=name;busy=true;state();$('audio').pause();$('audio').hidden=true;$('audioHint').hidden=true;$('metric').textContent='';status(name+' · erzeuge neuronale Hörprobe …');worker.postMessage({type:'synth',id,variant:Number($('variant').value)});}
+$('pack').onchange=e=>{const f=e.target.files[0];if(f)init(f);};$('loadSaved').onclick=()=>init(storedFile);
+$('remove').onclick=async()=>{stop();try{await dbSet(null);storedFile=null;$('stored').textContent='Lokales Stimmenpaket gelöscht.';status('Kein Modell geladen.');$('pack').value='';}catch(e){status(String(e.message||e),true);}state();};
+$('cancel').onclick=()=>{stop();status('Vorgang beendet. Modell erneut laden, um weiter zu testen.');};
+storage();state();
+</script></body></html>
