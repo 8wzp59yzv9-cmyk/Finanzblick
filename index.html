@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f0e7">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; connect-src blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Finanzblick 12.0</title>
+<title>Finanzblick 13.0</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f3efe6;--panel:#ffffff;--panel2:#f5f1e9;--line:#d9d2c5;--muted:#716b62;--text:#292925;--blue:#476f85;--green:#3e795c;--red:#a43e43;--amber:#9a681f;--purple:#79668c}
@@ -305,6 +305,7 @@ button.primary,#ai6Start{background:#3f5b50!important;color:#fff!important;borde
 .insight100{margin:9px 0;padding:12px;border:1px solid #d6cdbd;border-left:3px solid #8a9e85;border-radius:10px;background:#f8f6ef;color:#30332e}
 .insight100.important100{border-left-color:#b18a57}.insight100 p{font-size:13px;margin:6px 0;line-height:1.45}.actions100{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions100 button{min-height:40px;font-size:12px}.memoryRows100 ul{margin:7px 0;padding-left:18px}.memoryRows100 li{font-size:12px;margin:4px 0}
 .mode120{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mode120 button[aria-pressed=true]{background:#40594c!important;color:white!important}.cameraModes120{padding:14px 0;border-top:1px solid #d5cbbb}.cameraModes120 h3{margin:0}.cameraModes120 select{margin-top:7px}.profile120{padding:20px;text-align:center;border:1px solid #d5cbbb;border-radius:20px;background:#faf7ef}.profile120 .ai6-avatar{margin:auto;transform:scale(1.3);margin-bottom:20px}.monitorKpis110 button{text-align:left;display:flex;flex-direction:column;gap:5px;min-width:0}.monitorKpis110 button strong{font-size:clamp(15px,2.5vw,25px)}#visitor120{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:5px;max-width:95%;background:#faf7efed;padding:7px;border-radius:14px;box-shadow:0 3px 12px #29231d2b}#visitor120[hidden]{display:none!important}#visitor120 button{white-space:nowrap;min-height:44px;padding:8px 12px} 
+.simInputs130,.simResult130{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.simInputs130 label{display:flex;flex-direction:column;gap:6px;min-width:0}.simResult130>div{background:#f7f4ec;border:1px solid #d6ccbb;border-radius:12px;padding:12px;min-width:0}.simResult130 strong{display:block;color:#38594a;font-size:clamp(16px,2.2vw,24px);overflow-wrap:anywhere}.simResult130 small{color:#605b50;display:block;margin-bottom:5px}#visitor120{flex-wrap:wrap;justify-content:center;max-width:96%;width:max-content}#visitorDest130{width:auto;min-width:120px;max-width:160px;padding:5px 8px}#visitor120 button{padding:7px 9px}#officeTools80{flex-wrap:wrap}@media(max-width:550px){.simInputs130,.simResult130{grid-template-columns:1fr}#visitor120 button{font-size:12px;padding:5px 7px}}
 </style><style>
 /* 10.1: drawer width, not viewport width, governs financial layout. */
 #drawer80{max-width:100vw;min-width:0;color-scheme:light}
@@ -345,7 +346,7 @@ button.primary,#ai6Start{background:#3f5b50!important;color:#fff!important;borde
 #drawerContent80 .monitorShell110>button{width:100%;margin-top:7px;min-height:44px}
 </style></head>
 <body><input type="file" id="goalImage43" accept="image/*" hidden><div class="shell41"><aside class="sidebar41"><div class="sidepanel41"><div class="sidehead411"><div class="sidebrand41">FINANZBLICK</div><button id="collapse411" aria-label="Seitenleiste einklappen" aria-expanded="true" title="Seitenleiste ein-/ausklappen"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6 8 12l6 6 M20 6l-6 6 6 6"/></svg></button></div><div class="sidemonthcard41"><div class="tiny navtext411">Aktiver Monat</div><div class="sidemonthrow41"><button class="small" id="sidePrev41" aria-label="Vorheriger Monat">‹</button><strong id="sideMonthLabel41">Monat</strong><button class="small" id="sideNext41" aria-label="Nächster Monat">›</button></div></div><div class="sidequick41"><button class="primary" onclick="openTx()" aria-label="Neue Buchung" title="Neue Buchung"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"/></svg><span class="navtext411">Neue Buchung</span></button></div><nav class="tabs sideTabs41"><button class="active" data-view="dashboard" aria-label="Übersicht" title="Übersicht"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span class="navtext411">Übersicht</span></button><button data-view="transactions" aria-label="Buchungen" title="Buchungen"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4 M21 17H4m4-4-4 4 4 4"/></svg><span class="navtext411">Buchungen</span></button><button data-view="budgets" aria-label="Budgets" title="Budgets"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v15H3z M3 9h18 M15 14h6"/></svg><span class="navtext411">Budgets</span></button><button data-view="goals" aria-label="Sparziele" title="Sparziele"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10"/></svg><span class="navtext411">Sparziele</span></button><button data-view="investments" aria-label="ETF-Einzahlungen" title="ETF-Einzahlungen"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 10 12 14 16 21 6 M15 6h6v6"/></svg><span class="navtext411">ETF-Einzahlungen</span></button><button data-view="loan" aria-label="Kredite &amp; Tilgung" title="Kredite &amp; Tilgung"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4z M8 6V3h8v3 M4 12h16"/></svg><span class="navtext411">Kredite & Tilgung</span></button><button data-view="income" aria-label="Einkommen" title="Einkommen"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M12 9v6 M9 12h6"/></svg><span class="navtext411">Einkommen</span></button><button data-view="fixed" aria-label="Fixkosten" title="Fixkosten"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v15H3z M7 3v6 M17 3v6 M3 11h18"/></svg><span class="navtext411">Fixkosten</span></button><button data-view="reports" aria-label="Auswertung" title="Auswertung"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V3 M3 21h18 M8 17v-5 M13 17V7 M18 17V4"/></svg><span class="navtext411">Auswertung</span></button><button data-view="settings" aria-label="Daten" title="Daten"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h5"/></svg><span class="navtext411">Daten</span></button></nav><div class="sidesupport41"><button class="small ghost" onclick="document.getElementById('motionToggle').click()" aria-label="Animationen umschalten" title="Animationen umschalten"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="navtext411" id="sideMotion411">Animationen: an</span></button><button class="small ghost" onclick="document.getElementById('backupTop').click()" aria-label="Backup" title="Backup"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4"/></svg><span class="navtext411">Backup</span></button></div></div></aside><div class="content41">
-<header><div class="hq-brand7"><div class="hq-logo7"><img src="icon-192.png" alt=""></div><div><div class="hq-name7">Finanzblick</div><div class="hq-version7">Private Finance Office · 12.0</div></div></div><div class="motion4"><button class="small ghost" id="motionToggle" aria-pressed="true">Animationen: an</button><button class="small ghost" id="backupTop">Backup</button></div><div class="hq-headtools7"><button class="hq-settings7" type="button" data-hqview="settings" aria-label="Einstellungen" title="Einstellungen">⚙</button></div></header>
+<header><div class="hq-brand7"><div class="hq-logo7"><img src="icon-192.png" alt=""></div><div><div class="hq-name7">Finanzblick</div><div class="hq-version7">Immersive Finance Office · 13.0</div></div></div><div class="motion4"><button class="small ghost" id="motionToggle" aria-pressed="true">Animationen: an</button><button class="small ghost" id="backupTop">Backup</button></div><div class="hq-headtools7"><button class="hq-settings7" type="button" data-hqview="settings" aria-label="Einstellungen" title="Einstellungen">⚙</button></div></header>
 <main><nav class="hq-nav7" aria-label="Hauptnavigation">
 <button type="button" data-hqgroup="home" class="active"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z M9 21v-7h6v7"/></svg>Headquarters</button>
 <button type="button" data-hqgroup="cash"><svg class="navicon411" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h17m-4-4 4 4-4 4 M21 18H4m4-4-4 4 4 4"/></svg>Cashflow</button>
@@ -517,7 +518,7 @@ window.editFixed=idv=>{let f=state.fixed.find(x=>x.id===idv);simple('Fixkosten b
 window.toggleFixed=idv=>{let f=state.fixed.find(x=>x.id===idv);f.active=!f.active;save();render()};
 window.delFixed=idv=>{if(confirm('Fixkosten löschen?')){state.fixed=state.fixed.filter(x=>x.id!==idv);save();render()}};
 $('applyFixed').onclick=()=>{let todo=state.fixed.filter(f=>f.active&&f.lastMonth!==mkey());if(!todo.length){toast('Keine neuen aktiven Fixkosten zu übernehmen');return}if(confirm(todo.length+' Fixkosten für '+monthName(mkey())+' als Ausgaben erfassen?')){todo.forEach(f=>{state.transactions.push({id:id(),type:'expense',date:mkey()+'-01',desc:f.name,category:f.category,amount:f.amount,note:'Aus Fixkosten übernommen',fixedOrigin44:true});f.lastMonth=mkey()});save();render();toast('Fixkosten übernommen')}};
-function exportJSON(){let blob=new Blob([JSON.stringify({version:7,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});download(blob,'finanzblick-12-0-backup.json')}
+function exportJSON(){let blob=new Blob([JSON.stringify({version:7,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});download(blob,'finanzblick-13-0-backup.json')}
 function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 $('backupTop').onclick=$('exportJson').onclick=exportJSON;$('importJson').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!Array.isArray(x.budgets)||!Array.isArray(x.goals)||!Array.isArray(x.fixed))throw Error();x.goalContributions=x.goalContributions||[];x.investments=x.investments||[];x.assets=x.assets||[];x.debts=x.debts||[];if(confirm('Backup importieren und vorhandene App-Daten ersetzen?')){state={...fresh(),...x,investments:x.investments||[]};acks100={};persistAcks100();save();render();toast('Backup importiert. ETF-Einzahlungen aus älteren Backups starten leer.')}}catch(err){alert('Die Datei ist kein gültiges Finanzblick-Backup.')}e.target.value=''};r.readAsText(f)};
@@ -740,6 +741,14 @@ function boardData120(st,k,mode){
  if(mode==='alerts')return {title:'Wichtige Hinweise',entries:[],notes:m.warnings.length?m.warnings:['Keine regelbasierten Warnungen für den gewählten Monat.'],note:'Hinweise aus den erfassten Daten, keine Prognose.',view:'monthanalysis'};
  return {title:'Monatsübersicht',entries:[e('Einnahmen',d.inc,'income'),e('Ausgaben',d.out,'monthanalysis'),e('Netto gespart',m.saved,'savings101'),e('Frei verfügbar',m.free,'monthanalysis')],note:'Gebuchter Geldfluss · kein Kontostand.',view:'monthanalysis'};
 }
+function scenario130(model,income,expense){
+ const safe=v=>Math.max(0,Math.min(10000000,cents(num(v)))),inc=safe(income),out=safe(expense),delta=inc-out;
+ return {inc,out,delta,year:delta*12,base:model.free,projected:model.free+delta,has:model.d.has};
+}
+function scenarioTurns130(model,inc,out){
+ const r=scenario130(model,inc,out),money=v=>euro(v/100);
+ return [{id:'atlas',kind:'question',to:'nexus',details:[],message:'Patrick, wir simulieren ausschließlich zusätzliche monatliche Einnahmen und Ausgaben. Deine tatsächlichen Buchungen bleiben unverändert.'},{id:'nexus',kind:'reply',to:'atlas',details:[],message:'In diesem Szenario rechnen wir mit '+money(r.inc)+' zusätzlichen Einnahmen pro Monat. Das ist eine Annahme, keine bereits gebuchte Zahlung.'},{id:'vega',kind:'reply',to:'atlas',details:[],message:'Die angenommenen zusätzlichen Ausgaben betragen '+money(r.out)+'. Daraus ergibt sich eine monatliche Veränderung von '+money(r.delta)+'.'},{id:'atlas',kind:'summary',details:[],message:(r.has?'Ausgehend vom erfassten freien Betrag von '+money(r.base)+' läge der simulierte Betrag bei '+money(r.projected)+'. ':'Für den ausgewählten Monat fehlen Buchungen; wir zeigen deshalb nur die Veränderung. ')+'Über zwölf gleichartige Monate beträgt die rechnerische Veränderung '+money(r.year)+'. Keine Rendite- oder Kontostandsprognose.'}];
+}
 function memory72(model,id){
  const value=x=>({atlas:x.inc-x.out-x.saving-x.etf-x.paid,nexus:x.inc,vega:x.out,orion:x.saving+x.etf,sentinel:x.paid}[id]);
  const label={atlas:'Frei verfügbar',nexus:'Einnahmen',vega:'Ausgaben',orion:'Sparleistung',sentinel:'Tilgung'}[id],hist=model.history||[],current=value(model.d);
@@ -911,6 +920,16 @@ function pending100(intel,acks){return intel.findings.filter(f=>f.level>0&&acks?
 function briefingTurns100(intel,acks){const chosen=pending100(intel,acks).slice(0,4);if(!chosen.length)return {chosen,turns:[{id:'atlas',message:'Patrick, aktuell sind keine neuen Prüfhinweise vorhanden. Weitere Analysen findest du bei den Agenten.',details:[],kind:'summary'}]};const turns=[{id:'atlas',message:'Patrick, ich habe '+chosen.length+' konkrete Prüfhinweise aus den erfassten Buchungen. Team, erläutert die Punkte.',details:[],kind:'question',to:chosen[0].id}];for(const f of chosen)turns.push({id:f.id,message:f.title+'. '+f.evidence+' '+f.action,details:[],kind:f.level===2?'caution':'reply',to:'atlas'});turns.push({id:'atlas',message:'Danke, Team. Prüfe diese Punkte bei Gelegenheit. Wir ändern keine Buchungen oder Sparraten automatisch.'+(pending100(intel,acks).length>chosen.length?' Weitere Hinweise stehen in meiner Übersicht.':''),details:[],kind:'summary'});return {chosen,turns};}
 
 /* One navigable scene, with fixed office and conference furniture. All coordinates in room units. */
+const ROOMS130={
+ executive:{label:'Executive Office',p:[-8.3,6.65],bounds:[-12.3,1,-3.1,9.95],aim:[-7.7,1,5.6],door:[-3.1,7.40],visit:[-5.1,7.4]},
+ conference:{label:'Konferenzraum',p:[5.55,7.95],bounds:[3.1,1,12.3,9.95],aim:[7.7,1,5.5],door:[3.1,8.35],visit:[4.45,8.35]},
+ kitchen:{label:'Kaffeeküche',p:[-8.2,17.55],bounds:[-12.3,17.05,-3.1,23.4],aim:[-7.9,.8,20.1],door:[-3.1,18.55],visit:[-5.5,18.55]},
+ lounge:{label:'Lounge',p:[8.7,17.55],bounds:[3.1,17.05,12.3,23.4],aim:[8.1,.8,20.5],door:[3.1,18.55],visit:[5.2,18.55]},
+ strategy:{label:'Strategy Room',p:[-7.7,28.5],bounds:[-12.3,23.4,-3.1,29.7],aim:[-7.7,1.05,26.6],door:[-3.1,27.15],visit:[-4.9,27.15]},
+ focus:{label:'Focus Room',p:[7.7,28.5],bounds:[3.1,23.4,12.3,29.7],aim:[7.7,1.05,26.6],door:[3.1,27.15],visit:[4.9,27.15]},
+ library:{label:'Bibliothek',p:[-7.7,34.4],bounds:[-12.3,29.7,-3.1,35.9],aim:[-7.7,1.05,32.8],door:[-3.1,32.5],visit:[-5,32.5]},
+ reception:{label:'Empfang',p:[7.7,34.4],bounds:[3.1,29.7,12.3,35.9],aim:[7.7,1.05,32.8],door:[3.1,32.5],visit:[5,32.5]}
+};
 const OFFICE73={
  nexus:{p:[9.6,0,15.25],yaw:-Math.PI/2,lane:1.04,delay:4.5,duration:6.28,backDelay:4.14,backDuration:6},
  vega:{p:[-9.6,0,15.25],yaw:Math.PI/2,lane:-1.04,delay:0.88,duration:8.9,backDelay:2.77,backDuration:6.78},
@@ -950,7 +969,8 @@ function excursion82(id,kind,guest=null){
  const o=OFFICE73[id],x=o.p[0],z=o.p[2],side=Math.sign(x),lane=side?side*1.30:(kind==='coffee'?-1.30:1.30);
  let points=homeExit84(id,lane);
  let endYaw=0,endStand=1,target;
- if(kind==='screen'){const colleague=OFFICE73[guest==='vega'?'nexus':'vega'];const cs=Math.sign(colleague.p[0]);target=[cs*8.15,0,colleague.p[2]-.65];points.push([lane,0,colleague.p[2]-.65],[cs*5.45,0,colleague.p[2]-.65],target);endYaw=cs*Math.PI/2;}
+ if(kind==='focus'||kind==='library'){const a=ROOMS130[kind],side=Math.sign(a.door[0]),z2=a.door[1];points.push([lane,0,z2],[a.door[0],0,z2],[side*5.25,0,z2],kind==='focus'?[7.2,0,26.05]:[-7.3,0,33.3]);endYaw=kind==='focus'?0:Math.PI;endStand=0;}
+ else if(kind==='screen'){const colleague=OFFICE73[guest==='vega'?'nexus':'vega'];const cs=Math.sign(colleague.p[0]);target=[cs*8.15,0,colleague.p[2]-.65];points.push([lane,0,colleague.p[2]-.65],[cs*5.45,0,colleague.p[2]-.65],target);endYaw=cs*Math.PI/2;}
  else if(kind==='coffee'){target=[-8.05,0,21.38];points.push([lane,0,18.55],[-8.05,0,18.55],target);}
  else if(kind==='lounge'){target=[8.35,0,21.62];points.push([lane,0,18.55],[8.35,0,18.55],target);endYaw=Math.PI;endStand=0;}
  else if(kind==='round'){
@@ -969,7 +989,7 @@ function excursion82(id,kind,guest=null){
 function routinePose82(id,elapsed,seed=0){
  const o=OFFICE73[id],home={p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0};
  if(elapsed<3)return home;
- const slot=Math.floor((elapsed-3)/60),t=(elapsed-3)%60,kind=['round','coffee','one','lounge','talk','screen','coffee'][slot%7];
+ const slot=Math.floor((elapsed-3)/85),t=(elapsed-3)%85,kind=['round','coffee','one','lounge','talk','screen','focus','library'][slot%8];
  const guests=['vega','nexus','orion','sentinel'],guest=guests[(Math.floor(slot/5)+(kind==='one'?1:0)+seed)%4];
  let selected,task;
  if(kind==='screen')selected=[guest];else if(kind==='talk')selected=(Math.floor(slot/5)+seed)%2?['orion','sentinel']:['vega','nexus'];
@@ -986,7 +1006,7 @@ function routinePose82(id,elapsed,seed=0){
  if(going){const u=(t-delay)/d;f=smooth73(clamp73((u-.065)/.87,0,1));stand=u<.065?smooth73(u/.065):sit&&u>.935?1-smooth73((u-.935)/.065):1;const v=routeSample73(task.points,f);yaw=u<.065?turn73(o.yaw,v.yaw,smooth73(u/.065)):u>.935?turn73(v.yaw,task.endYaw,smooth73((u-.935)/.065)):v.yaw;walk=u>.065&&u<.935?1:0;}
  else if(returning){const u=(t-beginReturn)/d;f=1-smooth73(clamp73((u-.065)/.87,0,1));stand=u<.065?task.endStand+(1-task.endStand)*smooth73(u/.065):u>.935?1-smooth73((u-.935)/.065):1;const v=routeSample73(task.points.slice().reverse(),1-f);yaw=u<.065?turn73(task.endYaw,v.yaw,smooth73(u/.065)):u>.935?turn73(v.yaw,o.yaw,smooth73((u-.935)/.065)):v.yaw;walk=u>.065&&u<.935?1:0;}
  const v=routeSample73(task.points,f),back=prefix82(task.points,f).reverse();
- return {p:v.p,yaw,stand,walk,work:false,dist:routeLength82(task.points)*(returning?1-f:f),back,activity:going?(kind==='coffee'?'Unterwegs zur Küche':kind==='lounge'?'Unterwegs zur Lounge':kind==='round'?'Bürorundgang':kind==='one'?'Zum Einzelgespräch':'Zum Austausch unterwegs'):returning?'Zurück zum Arbeitsplatz':kind==='coffee'?'Kaffeepause':kind==='lounge'?'Pause in der Lounge':kind==='round'?'Besucht '+guest.toUpperCase():kind==='screen'?'Gemeinsame Bildschirmprüfung':kind==='one'?(t<arrival?'Wartet auf Gesprächspartner':t>=arrival+9?'Gespräch beendet':'Einzelgespräch'):'Kollegialer Austausch',social:!going&&!returning&&(kind==='round'||kind==='screen'||(['talk','one'].includes(kind)&&t>=arrival&&t<arrival+9)),leisure:!going&&!returning?kind:null,leisureTime:Math.max(0,t-arrival),carry:kind==='coffee'&&returning,socialTalk:(kind==='round'||(Math.floor(Math.max(0,t-arrival)/2.8)%2===(selected[0]===id?0:1)))};
+ return {p:v.p,yaw,stand,walk,work:false,dist:routeLength82(task.points)*(returning?1-f:f),back,activity:going?(kind==='coffee'?'Unterwegs zur Küche':kind==='lounge'?'Unterwegs zur Lounge':kind==='round'?'Bürorundgang':kind==='one'?'Zum Einzelgespräch':'Zum Austausch unterwegs'):returning?'Zurück zum Arbeitsplatz':kind==='coffee'?'Kaffeepause':kind==='lounge'?'Pause in der Lounge':kind==='round'?'Besucht '+guest.toUpperCase():kind==='screen'?'Gemeinsame Bildschirmprüfung':kind==='focus'?'Konzentrierte Einzelarbeit':kind==='library'?'Liest in der Bibliothek':kind==='one'?(t<arrival?'Wartet auf Gesprächspartner':t>=arrival+9?'Gespräch beendet':'Einzelgespräch'):'Kollegialer Austausch',social:!going&&!returning&&(kind==='round'||kind==='screen'||(['talk','one'].includes(kind)&&t>=arrival&&t<arrival+9)),leisure:!going&&!returning?kind:null,leisureTime:Math.max(0,t-arrival),carry:kind==='coffee'&&returning,socialTalk:(kind==='round'||(Math.floor(Math.max(0,t-arrival)/2.8)%2===(selected[0]===id?0:1)))};
 }
 function pose73(id,seat,angle,phase,progress,origin=null){
  const o=OFFICE73[id],seatYaw=angle+Math.PI;
@@ -1312,10 +1332,11 @@ const BR61=(()=>{
    for(let i=0;i<4;i++){const xx=x-.45+i*.3;for(let j=0;j<3;j++){const dx=(j-1)*.15,h=1.19+((i+j)%3)*.17;officeDecor81.push(mesh([xx,1.1,z],[[xx,.88,z],[xx+dx-.09,h-.14,z-.12],[xx+dx,h,z],[xx+dx+.10,h-.10,z+.13]],[[0,1,2,3],[3,2,1,0]],['#688268','#819879','#4b7158'][j],.05));}}
  }
  // Executive wall art and low storage; lounge cushions.
- put81(-11.95,2.08,4.15,.06,.65,1.45,'#e6d9c5');put81(-11.91,2.08,4.15,.04,.48,1.22,'#a8b09a');
+ // Art mounted exclusively on solid bays in the procedural exterior wall below.
  put81(-6.0,.38,1.65,2.8,.72,.68,'#b79a77');put81(-6.0,.77,1.65,2.85,.09,.74,'#e4d7c4');
  // Wall-mounted frames and books along the outer boundaries; no extra floor obstacles.
- for(const x of [-10.2]){put81(x,2.45,1.10,1.15,.84,.075,'#aa9274');put81(x,2.45,1.16,1.01,.70,.025,'#e6decb');put81(x-.16,2.39,1.18,.36,.33,.018,'#a2ad99');put81(x+.23,2.59,1.18,.29,.19,.018,'#c6a889');}
+ // Solid plaster and integrated backing panel for the Executive Board.
+ put81(-7.45,1.82,1.105,4.1,3.55,.18,'#d7c6ae');
  put81(-7.45,2.47,1.235,3.55,1.80,.16,'#3b463f');put81(-7.45,2.47,1.335,3.35,1.60,.025,'#edf0e7',.90);
  for(let i=0;i<5;i++)put81(-6.78+i*.18,.95,1.65,.12,.27+(i%2)*.08,.24,['#7d8d79','#b39b7e','#dbd0b9'][i%3]);
 
@@ -1329,6 +1350,33 @@ const BR61=(()=>{
    for(const dx of [-.36,.36])put81(x+dx,.64,cz-.435,.22,.04,.055,'#726d61');
    for(let j=0;j<3;j++)put81(x-.42+j*.17,.96,cz,.13,.25,.46,['#83927a','#bcb299','#a49a8a'][j]);
  }
+ // The new annex adds four actual rooms with door-width openings on a central corridor.
+ function wall130(x,z,w,d,h=2.35){put81(x,h/2,z,w,h,d,'#e3dbce');put81(x,.105,z,w+.035,.18,d+.035,'#b59a7a');put81(x,h-.04,z,w+.025,.08,d+.025,'#b49a7c');}
+ for(const side of [-1,1]){
+  wall130(side*7.7,23.4,9.2,.20,2.85);wall130(side*7.7,29.7,9.2,.19,2.25);
+  for(const [a,b] of [[23.4,26.1],[28.2,29.7],[29.7,31.45],[33.55,35.9]])glass83(side*3.1,a,side*3.1,b);
+ }
+ // Strategy project table, chairs, large display on the solid kitchen-back partition.
+ put81(-7.7,1.83,23.57,5.0,3.31,.16,'#c5a77f');put81(-7.7,2.35,23.68,4.45,1.80,.10,'#37483f');put81(-7.7,2.35,23.745,4.26,1.62,.025,'#e7ede2',.9);
+ put81(-7.65,1.05,26.2,3.1,.14,1.75,'#ad8b65');put81(-7.65,1.14,26.2,3.15,.07,1.78,'#dfc39e');put81(-7.65,.53,26.2,.65,1.05,.9,'#a28b70');
+ function chair130(x,z,yaw=0,c='#9da99c'){for(const dx of [-.30,.30])for(const dz of [-.30,.30])put81(x+dx,.23,z+dz,.075,.46,.075,'#6d6c60');put81(x,.49,z,.75,.14,.72,c);const along=Math.abs(Math.sin(yaw))>.5;put81(x+(along?Math.sin(yaw)*-.32:0),.85,z+(along?0:Math.cos(yaw)*-.32),along?.13:.75,.64,along?.72:.13,c);}
+ for(const x of [-8.65,-6.65]){chair130(x,27.55,Math.PI);chair130(x,24.95,0);}
+ put81(-7.65,1.20,26.18,.36,.04,.28,'#777c70');put81(-8.5,1.20,26.3,.40,.04,.32,'#eee8dc');plant81(-11.4,28.7,13,1.15);
+ // Focus booths, soft seating, task lamps and quiet work desk.
+ for(const z of [25.0,28.0]){put81(10.55,1.02,z,2.45,.14,1.10,'#c6ab84');for(const x of [9.56,11.53])put81(x,.51,z,.13,1.02,.92,'#a48e74');put81(11.25,1.43,z,.73,.60,.075,'#414943');put81(11.25,1.43,z-.05,.65,.49,.025,'#cedcd0');chair130(9.9,z+.83,Math.PI);put81(10.58,1.13,z,.44,.045,.30,'#eee7d9');}
+ put81(7.7,.32,25.9,1.8,.52,.9,'#ad987f');put81(7.7,.62,25.9,1.72,.17,.84,'#bdc5b5');put81(7.7,.94,25.53,1.8,.53,.17,'#bdc5b5');plant81(5,24.25,3,1.1);plant81(11.55,28.9,7,1);
+ // Library wall of books; reading table and chairs.
+ put81(-11.70,1.48,32.75,.65,2.94,5.3,'#9b795a');
+ for(const y of [.48,1.16,1.84,2.52]){put81(-11.36,y,32.75,.70,.08,5.28,'#ddc6a5');for(let i=0;i<15;i++)put81(-11.28,y+.25,30.45+i*.31,.40,.33+(i%3)*.07,.22,['#768d77','#c5a77f','#a292a7','#e8dbbd','#637670'][i%5]);}
+ put81(-7.3,.99,32.4,2.4,.13,1.1,'#c3a47e');put81(-7.3,.51,32.4,.55,1,.65,'#8e7962');chair130(-7.3,33.3,Math.PI);chair130(-7.3,31.5,0);
+ put81(-7.4,1.08,32.4,.48,.06,.37,'#e7dcc8');plant81(-4.2,35.0,11,1.2);
+ // Reception, oak desk, waiting bench and a clear entrance from the central passage.
+ put81(8.15,.58,30.72,4.1,1.15,1.15,'#aa8b68');put81(8.15,1.18,30.72,4.22,.12,1.23,'#eae2d4');
+ for(let i=0;i<15;i++)put81(6.26+i*.265,.62,31.32,.095,1.06,.08,'#d0ad85');
+ put81(8.15,1.52,30.73,.80,.62,.08,'#3f4943');put81(8.15,1.52,30.68,.71,.50,.02,'#d5e0d4');
+ put81(9.7,.35,34.57,3.55,.52,.95,'#a98e71');put81(9.7,.62,34.57,3.45,.18,.89,'#c4c6b6');put81(9.7,.95,34.96,3.55,.55,.18,'#c4c6b6');put81(7.0,.38,34.65,.60,.76,.60,'#c5aa86');plant81(11.6,32.2,10,1.3);
+ // Slim ceiling-mounted lights visible from close viewpoints, cutaway preserves visibility.
+ const lights130=[[-7.7,26.2],[7.7,26.2],[-7.7,32.7],[7.7,32.7],[-7.7,5.5],[7.7,5.1]];
  // Kitchen: oak island-free cabinetry, quartz, sink, tap and espresso machine.
  const cream82='#e0d7c7',oak82='#b99570',stone82='#f0e9db',steel82='#989b94';
  put81(-8.2,.51,22.66,6.1,1.0,1.05,oak82);
@@ -1366,10 +1414,6 @@ const BR61=(()=>{
  put81(9.65,.50,20.20,.30,.055,.23,'#a1a995');
  put81(11.65,.045,22.03,.47,.08,.47,'#9b896f');put81(11.65,1.16,22.03,.055,2.25,.055,'#968365');
  put81(11.65,2.18,22.03,.55,.31,.55,'#e9dfc9');
- for(const z of [11.75,15.25])for(const side of [-1,1]){
-  put81(side*12.15,2.44,z,.062,.76,1.18,'#ad9879');put81(side*12.10,2.44,z,.024,.62,1.04,'#e3dbca');
-  put81(side*12.08,2.40,z-.21,.015,.32,.38,'#9ca993');put81(side*12.08,2.58,z+.22,.015,.20,.27,'#c4a684');
- }
 
  // Low storage and greenery along the rear wall, clear of the social walking path.
  put81(0,.35,22.77,3.0,.65,.68,'#b59a79');put81(0,.71,22.77,3.1,.07,.73,stone82);
@@ -1459,34 +1503,35 @@ const BR61=(()=>{
   }
   const rect84=(x1,z1,x2,z2,y,c)=>surface84([q(x1,y,z1),q(x2,y,z1),q(x2,y,z2),q(x1,y,z2)],c);
   if(officeVisible){
-   rect84(-12.3,1,12.3,23.4,-.035,day?'#c6a782':'#715d4b');
+   rect84(-12.3,1,12.3,35.9,-.035,day?'#c6a782':'#715d4b');
    // Long staggered, matte oak planks with tonal variation; no remote textures.
    const oak110=['#d0b38e','#d7bb96','#c7aa83','#d9be9a','#cdb18c','#d3b68f','#dcc29f'];
-   for(let j=0;j<46;j++){const z=1+j*.49,ze=Math.min(23.4,z+.49);if(z>=23.4)break;
+   for(let j=0;j<72;j++){const z=1+j*.49,ze=Math.min(35.9,z+.49);if(z>=35.9)break;
     for(let i=0,x=-12.3-(j%3)*1.5;x<12.3;i++,x+=4.5){const x1=Math.max(-12.3,x),x2=Math.min(12.3,x+4.5);if(x2<=x1)continue;rect84(x1+.006,z+.008,x2-.006,ze-.008,.001,day?oak110[(j*11+i*7+i*j)%oak110.length]:'#79634e');}
    }
    // Cutaway slab edges anchor the miniature in space.
-   surface84([q(-12.3,-.035,23.4),q(12.3,-.035,23.4),q(12.3,-.27,23.4),q(-12.3,-.27,23.4)],'#a79379');
-   surface84([q(12.3,-.035,1),q(12.3,-.035,23.4),q(12.3,-.27,23.4),q(12.3,-.27,1)],'#9c896f');
+   surface84([q(-12.3,-.035,35.9),q(12.3,-.035,35.9),q(12.3,-.27,35.9),q(-12.3,-.27,35.9)],'#a79379');
+   surface84([q(12.3,-.035,1),q(12.3,-.035,35.9),q(12.3,-.27,35.9),q(12.3,-.27,1)],'#9c896f');
    for(const [x,z,hw,hd,c] of [[-8.2,20.1,3.45,2.90,'#cfc4b0'],[8.8,20.4,3.25,2.85,'#b9bca9']])rect84(x-hw,z-hd,x+hw,z+hd,.015,day?c:'#756b5a');
+   for(const [x,z,c] of [[-7.7,26.6,'#aeb9a8'],[7.7,26.6,'#c1c5b8'],[-7.7,32.8,'#bcb2a1'],[7.7,32.8,'#d8caba']])rect84(x-4.0,z-2.65,x+4.0,z+2.65,.019,day?c:'#827563');
    for(const rug of rugs81){const [x,,z]=rug.p,hw=rug.id==='atlas'?3.1:2.27,hd=rug.id==='atlas'?2.3:1.55;rect84(x-hw,z-hd,x+hw,z+hd,.018,day?rug.color:'#8b7b68');}
   }else rect84(3.1,1,12.3,9.95,-.035,day?'#d7c2a7':'#715d4b');
   rect84(3.34,1.50,12.04,9.72,.020,day?'#c3c4b4':'#827965');
-  const walls=officeVisible?[[[-12.3,1],[-12.3,23.4],[-1,0]],[[12.3,23.4],[12.3,1],[1,0]],[[-12.3,23.4],[12.3,23.4],[0,1]],[[-12.3,1],[12.3,1],[0,-1]]]:[[[3.1,1],[12.3,1],[0,-1]],[[12.3,9.95],[12.3,1],[1,0]]];
+  const walls=officeVisible?[[[-12.3,1],[-12.3,35.9],[-1,0]],[[12.3,35.9],[12.3,1],[1,0]],[[-12.3,35.9],[12.3,35.9],[0,1]],[[-12.3,1],[12.3,1],[0,-1]]]:[[[3.1,1],[12.3,1],[0,-1]],[[12.3,9.95],[12.3,1],[1,0]]];
   for(const [a,b,n] of walls){const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];if((cam.pos[0]-mid[0])*n[0]+(cam.pos[2]-mid[1])*n[1]>0)continue;
    const P=(t,y)=>q(a[0]+(b[0]-a[0])*t,y,a[1]+(b[1]-a[1])*t),corners=[P(0,0),P(1,0),P(1,3.65),P(0,3.65)];
    if(corners.some(v=>screen(v).d<.25))continue;
    const count=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/2.3));
    // Solid plaster bays alternate with broad windows; keep only far walls visible.
    for(let i=0;i<count;i++){
-    const t=i/count,u=(i+1)/count,windowBay=(i%5===1||i%5===2||i%5===3)&&!(n[1]===-1&&i%5===3);
+    const t=i/count,u=(i+1)/count,worldMid=P((t+u)/2,0),solidMount=n[1]===-1&&(worldMid[0]<-3||worldMid[0]>6),windowBay=!solidMount&&(i%5===1||i%5===2||i%5===3)&&!(n[1]===-1&&i%5===3);
     const panel=(l,r,bottom,top,c)=>surface84([P(l,bottom),P(r,bottom),P(r,top),P(l,top)],c);
     panel(t,u,0,3.65,day?'#e7e0d3':'#9a8b79');
     if(windowBay){const inset=.028/count;panel(t+inset,u-inset,.48,3.43,day?'#c9d8d7':'#6d7f80');
      panel(t+inset,u-inset,.48,.85,day?'#b4c3bf':'#586b6a');
      line([P((t+u)/2,.48),P((t+u)/2,3.43)],'#a8a196',1.4);
      line([P(t+inset,2.77),P(u-inset,2.77)],'#c0b9ab',1.4);
-    }else if(i%2===0){panel(t+.14/count,u-.14/count,.37,3.48,day?'#c6a27d':'#857057');for(let j=1;j<8;j++)line([P(t+j/8/count,.40),P(t+j/8/count,3.45)],day?'#9c7d5e':'#625141',1.4);}
+    }else if(solidMount){/* continuous solid mounting wall, no decorative art behind screens */}else if(i%2===0){panel(t+.14/count,u-.14/count,.37,3.48,day?'#c6a27d':'#857057');for(let j=1;j<8;j++)line([P(t+j/8/count,.40),P(t+j/8/count,3.45)],day?'#9c7d5e':'#625141',1.4);}
     else{panel(t+.22/count,u-.22/count,1.58,2.80,'#b4a58c');panel(t+.26/count,u-.26/count,1.64,2.74,'#f3eee1');panel(t+.34/count,u-.34/count,1.84,2.30,'#8e9c85');}
     line([P(t,0),P(t,3.65)],'#b6a891',1.3);
    }
@@ -1526,9 +1571,10 @@ const BR61=(()=>{
    if(key81)staticCache81={key:key81,faces:faces.slice()};else staticCache81=null;
   }
   if(officeVisible){
+   if(!wideOffice&&(opt.visitor||opt.elev>.4))for(const [x,z] of lights130)if(Math.hypot(x-opt.target[0],z-opt.target[2])<10){gather(box81(x,3.50,z,2.6,.09,.43,'#a49580'));gather(box81(x,3.43,z,2.45,.05,.33,'#f8edd6',.85));}
    // Hinged glass doors, opened only while an agent approaches the doorway.
-   for(const door of [{x:-3.1,z:6.12},{x:3.1,z:7.05}]){
-    const near=Math.min(...Object.values(poses).map(p=>Math.hypot(p.p[0]-door.x,p.p[2]-door.z-1))),angle=Math.PI*.48*smooth73(clamp73((3.2-near)/1.9,0,1));
+   for(const door of [{x:-3.1,z:6.12},{x:3.1,z:7.05},{x:-3.1,z:26.10},{x:3.1,z:26.10},{x:-3.1,z:31.45},{x:3.1,z:31.45}]){
+    const near=Math.min(...Object.values(poses).map(p=>Math.hypot(p.p[0]-door.x,p.p[2]-door.z-1)),opt.visitor?Math.hypot(opt.visitor.x-door.x,opt.visitor.z-door.z-1):99),angle=Math.PI*.48*smooth73(clamp73((3.2-near)/1.9,0,1));
     const transform=v=>add(rotate(v,angle),[door.x,0,door.z]);
     const panel=box81(0,1.14,1.04,.035,2.2,2.08,'#b4c5bd');panel.alpha=.16;gather(panel,transform);
     for(const z of [.05,2.03])gather(box81(0,1.14,z,.07,2.27,.065,'#a78d6e'),transform);gather(box81(0,2.26,1.04,.07,.07,2.08,'#a78d6e'),transform);gather(box81(.055,1.05,1.87,.15,.07,.20,'#77796c'),transform);
@@ -1575,6 +1621,8 @@ const BR61=(()=>{
     gather(disk(mugPos[0],mugPos[1],mugPos[2],.085,.15,'#e7d9be',0,8));
     gather(disk(mugPos[0],mugPos[1]+.078,mugPos[2],.068,.012,'#765747',0,8));
    }
+   if(pose.leisure==='library'&&!walk){const pos=add(rotate([0,1.08,.40],yaw),p);gather(box81(pos[0],pos[1],pos[2],.30,.045,.30,'#c7ae86'));}
+   if(walk>.1&&/Strategy Room|Finanzleiter|Einzelgespräch/.test(pose.activity||'')){const pos=add(rotate([-.36,1.02,.16],yaw),p);gather(box81(pos[0],pos[1],pos[2],.10,.35,.27,'#817361'));}
    const head=screen(add(p,[0,2.15+.31*stand+bob,0])),body=screen(add(p,[0,1.12+.31*stand,0])),base=screen(add(p,[0,.2,0]));labels.push({id:r.id,head,body,base,active:focused,work,stand,walk,position:p,reaction,job:work?job.name:null,activity:pose.activity||null,event:eventVisible?event:null});
   }
   // Recorded financial data, projected onto the presentation screen.
@@ -1623,7 +1671,19 @@ const BR61=(()=>{
     }
    }
   }
-  const roomAreas85=[{id:'executive',label:'Executive Office',p:[-8.3,6.65],bounds:[-12.3,1,-3.1,9.95]},{id:'conference',label:'Konferenzraum',p:[5.55,7.95],bounds:[3.1,1,12.3,9.95]},{id:'kitchen',label:'Kaffeeküche',p:[-8.2,17.55],bounds:[-12.3,17.05,-3.1,23.4]},{id:'lounge',label:'Lounge',p:[8.7,17.55],bounds:[3.1,17.05,12.3,23.4]}];
+  const roomAreas85=Object.entries(ROOMS130).map(([id,r])=>({id,...r}));
+  let strategyHit130=null;
+  if(scenePhase==='office'&&opt.strategyBoard&&cam.pos[2]>23.8){
+   const proj=(x,y)=>screen([x,y,23.77]),tl=proj(-9.78,3.13),tr=proj(-5.62,3.13),bl=proj(-9.78,1.57),br=proj(-5.62,1.57),data=opt.strategyBoard;
+   if([tl,tr,bl,br].every(p=>p.d>.25)&&Math.hypot(tr.x-tl.x,tr.y-tl.y)>18){
+    ctx.save();ctx.beginPath();[tl,tr,br,bl].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.clip();ctx.transform((tr.x-tl.x)/340,(tr.y-tl.y)/340,(bl.x-tl.x)/158,(bl.y-tl.y)/158,tl.x,tl.y);
+    ctx.fillStyle='#e7ede2';ctx.fillRect(0,0,340,158);ctx.fillStyle='#385047';ctx.font='bold 14px sans-serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('STRATEGY ROOM · NUR SIMULATION',12,10);
+    const fmt=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}),values=[['Zusätzliche Einnahmen',data.inc],['Zusätzliche Ausgaben',data.out],['Monatliche Veränderung',data.delta],['12 Monate · rechnerisch',data.year]];
+    values.forEach(([label,value],i)=>{const y=36+i*27;ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillStyle='#385047';ctx.fillText(label,12,y);ctx.textAlign='right';ctx.fillStyle=value<0?'#ab5750':'#385047';ctx.fillText(fmt.format(value/100),328,y);});ctx.restore();
+    ctx.save();ctx.beginPath();[tl,tr,br,bl].forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.clip();const sd=(tl.d+tr.d+bl.d+br.d)/4;for(const f of faces)if(f.depth<sd-.17)polygon(f.points,f.fill);ctx.restore();
+    strategyHit130={x1:Math.min(tl.x,tr.x,bl.x,br.x),x2:Math.max(tl.x,tr.x,bl.x,br.x),y1:Math.min(tl.y,tr.y,bl.y,br.y),y2:Math.max(tl.y,tr.y,bl.y,br.y)};
+   }
+  }
   const rooms85=[];
   if(officeVisible){for(const a of roomAreas85){const [x1,z1,x2,z2]=a.bounds,pts=[[x1,.04,z1],[x2,.04,z1],[x2,.04,z2],[x1,.04,z2]].map(screen);if(pts.every(p=>p.d>.25))rooms85.push({id:a.id,pts});}}
   if(wideOffice){ctx.font='600 '+Math.max(10,Math.min(14,w/70))+'px -apple-system, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';for(const {id,p:[x,z],label} of roomAreas85){const p=screen([x,.07,z]);if(p.d>.2&&p.x>50&&p.x<w-50&&p.y>10&&p.y<h-10){const tw=ctx.measureText(label).width+18;ctx.fillStyle=day?'#f7f1e4ee':'#eee0ccdd';ctx.fillRect(p.x-tw/2,p.y-10,tw,20);ctx.fillStyle='#50483d';ctx.fillText(label,p.x,p.y);const r=rooms85.find(r=>r.id===id);if(r)r.tag={x:p.x,y:p.y,w:tw,h:20};}}}
@@ -1649,7 +1709,7 @@ const BR61=(()=>{
     }
    }
   }
-  labels.executiveBoard=boardHit120;labels.monitors=monitors110;labels.rooms=rooms85;labels.bars=bars;const table=screen([7.7,1.28,5.1]);labels.table=scenePhase==='meeting'?{x:table.x,y:table.y,r:Math.max(18,focal/table.d*.50),view:chart.view||'monthanalysis'}:null;return labels;
+  labels.strategyBoard=strategyHit130;labels.executiveBoard=boardHit120;labels.monitors=monitors110;labels.rooms=rooms85;labels.bars=bars;const table=screen([7.7,1.28,5.1]);labels.table=scenePhase==='meeting'?{x:table.x,y:table.y,r:Math.max(18,focal/table.d*.50),view:chart.view||'monthanalysis'}:null;return labels;
  }
  function hitMonitor110(labels,x,y){
   if(labels.some(l=>l.badge&&Math.abs(x-l.badge.x)<=l.badge.tw/2&&Math.abs(y-l.badge.y)<=l.badge.hh/2))return null;
@@ -1941,7 +2001,7 @@ function phaseLabels73(){
 }
 function setPhase73(phase,snap=false){
  const oldPhase=phase73;phase73=phase;const office=phase==='office';if(oldPhase!==phase)resetRoutine82();
- room61.aim=office?[0,1.05,12.15]:[7.7,1.1,5.1];room61.targetYaw=office?.26:0;room61.targetDistance=office?39.5:12.1;room61.targetElev=office?.72:.54;
+ room61.aim=office?[0,.55,20.5]:[7.7,1.1,5.1];room61.targetYaw=office?.57:0;room61.targetDistance=office?54:12.1;room61.targetElev=office?.72:.54;
  if(snap){room61.target=room61.aim.slice();room61.yaw=room61.targetYaw;room61.distance=room61.targetDistance;room61.elev=room61.targetElev;}
  phaseLabels73();if(phase==='office'){consumeOffice731();officeCameraAt731=0;}updateOfficeStatus731(0,true);roomRequest61();
 }
@@ -1950,7 +2010,7 @@ function travelProgress73(){return travel73?clamp73((Date.now()-travel73.start)/
 function travelCamera73(){
  if(!travel73)return 0;const progress=travelProgress73(),t=smooth73(progress),office=phase73==='gather'?1-t:t;
  // Continuous camera ride following the aisle into the conference space.
- room61.aim=[7.7*(1-office),1.1-.05*office,5.1+7.05*office];room61.targetYaw=.26*office+.10*Math.sin(Math.PI*t);room61.targetDistance=12.1+27.4*office+.9*Math.sin(Math.PI*t);room61.targetElev=.54+.18*office;
+ room61.aim=[7.7*(1-office),1.1-.55*office,5.1+15.4*office];room61.targetYaw=.57*office+.10*Math.sin(Math.PI*t);room61.targetDistance=12.1+41.9*office+.9*Math.sin(Math.PI*t);room61.targetElev=.54+.18*office;
  return progress;
 }
 function completeTravel73(){
@@ -2011,11 +2071,11 @@ function eventPose110(task,t,arrival,returnAt,text,side){
 function eventOfficeTick110(dt,allowed){
  if(!allowed)return false;
  if(!eventRun110&&eventQueue110.length&&Object.values(officePoses82).every(p=>p.work)){
-  const e=eventQueue110.shift(),a=excursion82(e.id,'one',e.id),b=excursion82('atlas','one',e.id),arrival=Math.max(a.duration,b.duration);eventRun110={...e,a,b,t:0,arrival,returnAt:arrival+7,end:arrival+7+Math.max(a.duration,b.duration)};
+  const e=eventQueue110.shift(),a=excursion82(e.id,'one',e.id),b=excursion82('atlas','one',e.id),arrival=Math.max(a.duration,b.duration);eventRun110={...e,a,b,t:0,review:5,arrival:arrival+5,returnAt:arrival+12,end:arrival+12+Math.max(a.duration,b.duration)};
  }
  if(!eventRun110)return false;
- const e=eventRun110;e.t+=dt;if(e.t>=e.end){eventRun110=null;return false;}
- officePoses82=Object.fromEntries(Object.keys(TEAM6).map(id=>{const o=OFFICE73[id],task=id===e.id?e.a:id==='atlas'?e.b:null;if(!task)return [id,{p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0}];if(e.t>=e.returnAt+task.duration)return [id,{p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0}];return [id,eventPose110(task,e.t,e.arrival,e.returnAt,e.text,id===e.id?1:0)];}));
+ const e=eventRun110;e.t+=dt;if(e.t>=e.end){eventRun110=null;return false;}if(e.t<e.review){officePoses82=Object.fromEntries(Object.keys(TEAM6).map(id=>[id,{p:OFFICE73[id].p,yaw:OFFICE73[id].yaw,stand:0,walk:0,work:true,dist:0,activity:id===e.id?'Prüft Auftrag · '+e.text:undefined}]));return true;}const taskTime=e.t-e.review;
+ officePoses82=Object.fromEntries(Object.keys(TEAM6).map(id=>{const o=OFFICE73[id],task=id===e.id?e.a:id==='atlas'?e.b:null;if(!task)return [id,{p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0}];if(e.t>=e.returnAt+task.duration)return [id,{p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0}];return [id,eventPose110(task,taskTime,e.arrival-e.review,e.returnAt-e.review,'Bespricht '+e.text,id===e.id?1:0)];}));
  return true;
 }
 function observeOffice731(st,k,model){boardCache120=null;
@@ -2055,7 +2115,7 @@ $('officeCamera731').onclick=()=>{cameraMode120='overview';cameraButtons120();ca
 
 const wrap61=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function roomSize61(){if(!room61.canvas||!room61.ctx)return null;const r=room61.canvas.getBoundingClientRect();if(r.width<2||r.height<2)return null;const q=QUALITY71[quality71],cap=phase73==='office'&&room61.distance>16?Math.min(q.max,officeCap82):q.max,scale=Math.min(q.scale,window.devicePixelRatio||1,cap/r.width),w=Math.max(2,Math.round(r.width*scale)),h=Math.max(2,Math.round(r.height*scale));if(room61.canvas.width!==w||room61.canvas.height!==h){room61.canvas.width=w;room61.canvas.height=h;}return [w,h];}
-function roomDraw61(ts=0){const s=roomSize61();if(!s)return;const progress=travelCamera73(),motion=motionEnabled4(),started=performance.now(),f=motion?(quality71==='performance'?.16:.11):1;room61.yaw+=wrap61(room61.targetYaw-room61.yaw)*f;room61.distance+=(room61.targetDistance-room61.distance)*f;room61.elev+=(room61.targetElev-room61.elev)*f;room61.target=room61.target.map((v,i)=>v+(room61.aim[i]-v)*f);routineTick82(ts,motion);try{room61.labels=BR61.render(room61.ctx,s[0],s[1],{yaw:room61.yaw,distance:room61.distance,target:room61.target,active:room61.active,motion,time:ts/1000,values:room61.values,lighting:daylight7(),chart:chart71,quality:quality71,elev:room61.elev,speaking:bubbleTalking72,phase:phase73,progress,reactions:react73,officeCharts:chartsOffice731,officeWork:workStates731(ts,motion),officePoses:officePoses82,tripOrigins:tripOrigins82,presenting:ai6Mode==='meeting',executiveBoard:boardCurrent120()});placeBubble72();if(phase73==='office'){officeCost731=officeCost731*.82+(performance.now()-started)*.18;if(room61.distance>16&&ts-capAt82>5000){capAt82=ts;if(officeCost731>165)officeCap82=Math.max(850,officeCap82-100);else if(officeCost731<90)officeCap82=Math.min(1200,officeCap82+100);}updateOfficeStatus731(ts);}}catch(e){room61.ctx=null;room61.running=false;room61.canvas.hidden=true;$('speechLink72').hidden=true;$('br61Fallback').hidden=false;$('br61Controls').hidden=true;}}
+function roomDraw61(ts=0){const s=roomSize61();if(!s)return;const progress=travelCamera73(),motion=motionEnabled4(),started=performance.now(),f=motion?(quality71==='performance'?.16:.11):1;room61.yaw+=wrap61(room61.targetYaw-room61.yaw)*f;room61.distance+=(room61.targetDistance-room61.distance)*f;room61.elev+=(room61.targetElev-room61.elev)*f;room61.target=room61.target.map((v,i)=>v+(room61.aim[i]-v)*f);routineTick82(ts,motion);try{room61.labels=BR61.render(room61.ctx,s[0],s[1],{yaw:room61.yaw,distance:room61.distance,target:room61.target,active:room61.active,motion,time:ts/1000,values:room61.values,lighting:daylight7(),chart:chart71,quality:quality71,elev:room61.elev,speaking:bubbleTalking72,phase:phase73,progress,reactions:react73,officeCharts:chartsOffice731,officeWork:workStates731(ts,motion),officePoses:officePoses82,tripOrigins:tripOrigins82,presenting:ai6Mode==='meeting',executiveBoard:boardCurrent120(),strategyBoard:scenarioCurrent130(),visitor:cameraMode120==='visitor'?eye120:null});placeBubble72();if(phase73==='office'){officeCost731=officeCost731*.82+(performance.now()-started)*.18;if(room61.distance>16&&ts-capAt82>5000){capAt82=ts;if(officeCost731>165)officeCap82=Math.max(850,officeCap82-100);else if(officeCost731<90)officeCap82=Math.min(1200,officeCap82+100);}updateOfficeStatus731(ts);}}catch(e){room61.ctx=null;room61.running=false;room61.canvas.hidden=true;$('speechLink72').hidden=true;$('br61Fallback').hidden=false;$('br61Controls').hidden=true;}}
 function roomLoop61(ts){if(!room61.running||document.hidden){room61.frame=0;return;}
  const interval=phase73==='office'?Math.max({performance:165,balanced:105,cinematic:75}[quality71],Math.min(1500,officeCost731*1.85)):QUALITY71[quality71].interval;
  if(room61.last&&ts-room61.last<interval){room61.frame=requestAnimationFrame(roomLoop61);return;}room61.last=ts;autoOfficeCamera731(ts);updateCamera120(ts);roomDraw61(ts);
@@ -2073,8 +2133,8 @@ function shot71(mode,id){
 }
 function roomArea85(id){
  cameraMode120='overview';cameraButtons120();if(phase73!=='office'||travelling73()||!room61.ctx)return;
- const places={executive:[-7.7,1,5.6],conference:[7.7,1,5.5],kitchen:[-7.9,.8,20.1],lounge:[8.1,.8,20.5]},target=places[id];if(!target)return;
- if(officeCamera731)cameraPref731(false);roomFollow61(false);cancelShot71();room61.active=null;hideBubble72();room61.aim=target.slice();room61.targetYaw=id==='executive'?.22:id==='conference'?-.10:.12;room61.targetDistance=17.5;room61.targetElev=.72;roomRequest61();
+ const target=ROOMS130[id]?.aim;if(!target)return;
+ if(officeCamera731)cameraPref731(false);roomFollow61(false);cancelShot71();room61.active=null;hideBubble72();room61.aim=target.slice();room61.targetYaw=id==='executive'?.22:id==='conference'?-.10:.12;room61.targetDistance=id==='strategy'||id==='focus'||id==='library'||id==='reception'?15:17.5;room61.targetElev=.72;roomRequest61();
 }
 function roomFocus61(id){cancelShot71();if(private120||cameraMode120==='board'||cameraMode120==='visitor'||cameraMode120==='director'||cameraMode120==='cinema')return;if(!room61.follow||!motionEnabled4()||!BR61.locations[id])return;shot71(id==='atlas'&&phase73!=='office'?'overview':'portrait',id);if(id!=='atlas'&&ai6Mode!=='meeting')shotTimer71=setTimeout(()=>{if(room61.running&&room61.follow&&room61.active===id&&(room61.next||ai6Speech||bubbleTalking72))shot71('table',id);},2900);}
 function roomFollow61(v){room61.follow=v;if(!v)cancelShot71();$('br61Follow').setAttribute('aria-pressed',String(v));$('br61Follow').textContent='Kamerafokus: '+(v?'an':'aus');if(v&&room61.active)roomFocus61(room61.active);}
@@ -2097,7 +2157,7 @@ $('br61Reset').onclick=()=>{if(phase73==='office'&&officeCamera731)cameraPref731
 const roomCanvas61=$('br61Canvas');
 roomCanvas61.addEventListener('pointerdown',e=>{if(travelling73())return;if(e.button!==undefined&&e.button!==0)return;room61.drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,moved:false};try{roomCanvas61.setPointerCapture(e.pointerId)}catch{}});
 roomCanvas61.addEventListener('pointermove',e=>{const drag=room61.drag;if(!drag||drag.id!==e.pointerId)return;if(Math.abs(e.clientX-drag.x)>7&&Math.abs(e.clientX-drag.x)>Math.abs(e.clientY-drag.y))drag.moved=true;if(drag.moved)roomManual61((drag.last-e.clientX)*.009);drag.last=e.clientX;});
-roomCanvas61.addEventListener('pointerup',e=>{const drag=room61.drag;room61.drag=null;if(!drag||drag.id!==e.pointerId||drag.moved||Math.abs(e.clientY-drag.y)>8)return;const rect=roomCanvas61.getBoundingClientRect(),x=(e.clientX-rect.left)*roomCanvas61.width/rect.width,y=(e.clientY-rect.top)*roomCanvas61.height/rect.height,id=BR61.hit(room61.labels,x,y);const board=room61.labels.executiveBoard;if(phase73==='office'&&board&&x>=board.x1&&x<=board.x2&&y>=board.y1&&y<=board.y2&&!room61.labels.some(l=>l.badge&&Math.abs(x-l.badge.x)<=l.badge.tw/2&&Math.abs(y-l.badge.y)<=l.badge.hh/2)){route80('board120','atlas');return;}const monitor=phase73==='office'?BR61.hitMonitor110?.(room61.labels,x,y):null;const bar=BR61.hitBar?.(room61.labels,x,y);if(monitor){openMonitor110(monitor);return;}if(bar)navigate7(bar);else if(phase73==='office'&&BR61.hitRoom85?.(room61.labels,x,y,true)&&!room61.labels.some(l=>l.badge&&Math.abs(x-l.badge.x)<=l.badge.tw/2&&Math.abs(y-l.badge.y)<=l.badge.hh/2))roomArea85(BR61.hitRoom85(room61.labels,x,y,true));else if(id)openAgent80(id);else if(phase73==='office'){const area=BR61.hitRoom85?.(room61.labels,x,y);if(area)roomArea85(area);}});
+roomCanvas61.addEventListener('pointerup',e=>{const drag=room61.drag;room61.drag=null;if(!drag||drag.id!==e.pointerId||drag.moved||Math.abs(e.clientY-drag.y)>8)return;const rect=roomCanvas61.getBoundingClientRect(),x=(e.clientX-rect.left)*roomCanvas61.width/rect.width,y=(e.clientY-rect.top)*roomCanvas61.height/rect.height,id=BR61.hit(room61.labels,x,y);const strat=room61.labels.strategyBoard;if(phase73==='office'&&strat&&x>=strat.x1&&x<=strat.x2&&y>=strat.y1&&y<=strat.y2){route80('strategy130','atlas');return;}const board=room61.labels.executiveBoard;if(phase73==='office'&&board&&x>=board.x1&&x<=board.x2&&y>=board.y1&&y<=board.y2&&!room61.labels.some(l=>l.badge&&Math.abs(x-l.badge.x)<=l.badge.tw/2&&Math.abs(y-l.badge.y)<=l.badge.hh/2)){route80('board120','atlas');return;}const monitor=phase73==='office'?BR61.hitMonitor110?.(room61.labels,x,y):null;const bar=BR61.hitBar?.(room61.labels,x,y);if(monitor){openMonitor110(monitor);return;}if(bar)navigate7(bar);else if(phase73==='office'&&BR61.hitRoom85?.(room61.labels,x,y,true)&&!room61.labels.some(l=>l.badge&&Math.abs(x-l.badge.x)<=l.badge.tw/2&&Math.abs(y-l.badge.y)<=l.badge.hh/2)){const a=BR61.hitRoom85(room61.labels,x,y,true);if(a==='strategy')route80('strategy130','atlas');else roomArea85(a);}else if(id)openAgent80(id);else if(phase73==='office'){const area=BR61.hitRoom85?.(room61.labels,x,y);if(area==='strategy')route80('strategy130','atlas');else if(area)roomArea85(area);}});
 roomCanvas61.addEventListener('pointercancel',()=>room61.drag=null);
 roomCanvas61.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();roomManual61(e.key==='ArrowLeft'?-.45:.45);}});
 window.addEventListener('resize',()=>roomRequest61());
@@ -2166,9 +2226,60 @@ const AGENT80={
 };
 for(const id of Object.keys(TEAM6))AGENT80[id].items.push(['monitor110','Monitor']);
 for(const id of Object.keys(TEAM6))AGENT80[id].items.push(['profile120','Profil']);
-AGENT80.atlas.items.push(['board120','Executive Board']);
+AGENT80.atlas.items.push(['board120','Executive Board'],['strategy130','Strategy Room']);for(const id of Object.keys(TEAM6))AGENT80[id].items.push(['visitor130','Gespräch']);
 let cameraMode120='overview',director120='atlas',lastCamera120=0,cinemaIndex120=0,eye120={x:-1.05,z:16.5,yaw:0},boardMode120='month',private120=null,privateEpoch120=0,boardCache120=null,boardRun120=null;
 let agent80=null,view80=null,focus80=null;
+let sim130={inc:500,out:200},visitorRoute130=null,visitorStop130=null,visitorReturn130=null;
+function scenarioCurrent130(){return scenario130(ai6Model||model6(state,mkey(),localToday()),sim130.inc,sim130.out);}
+function scenarioValues130(){const r=scenarioCurrent130();return '<div class="simResult130"><div><small>Veränderung monatlich</small><strong>'+esc(euro(r.delta/100))+'</strong></div><div><small>Veränderung in 12 gleichen Monaten</small><strong>'+esc(euro(r.year/100))+'</strong></div>'+(r.has?'<div><small>Erfasster freier Betrag</small><strong>'+esc(euro(r.base/100))+'</strong></div><div><small>Simulierter freier Betrag</small><strong>'+esc(euro(r.projected/100))+'</strong></div>':'<p class="note">Keine Buchungen im ausgewählten Monat.</p>')+'</div>'}
+function scenarioHTML130(){return '<div class="monitorShell110"><div class="monitorHeader110"><span>ATLAS · '+esc(monthName(mkey()))+'</span><strong>Strategy Room</strong></div><p>Hypothetische monatliche Änderungen. Kein Einfluss auf Buchungen, Sparziele, Budgets oder Kredit.</p><div class="simInputs130"><label>Zusätzliche Einnahmen (€)<input id="simInc130" type="number" min="0" max="100000" step="50" value="'+sim130.inc+'"></label><label>Zusätzliche Ausgaben (€)<input id="simOut130" type="number" min="0" max="100000" step="50" value="'+sim130.out+'"></label></div><div id="simResult130">'+scenarioValues130()+'</div><p class="note">Rechnerische Hochrechnung, keine Renditeprognose. Nur erfasste Monatsdaten als Ausgangswert.</p><div class="mode120"><button id="simTalk130" type="button" class="primary">Team im Strategy Room besprechen lassen</button><button id="simReset130" type="button">Zurücksetzen</button></div></div>';}
+function bindScenario130(){
+ const update=()=>{sim130.inc=clamp73(num($('simInc130').value),0,100000);sim130.out=clamp73(num($('simOut130').value),0,100000);$('simResult130').innerHTML=scenarioValues130();roomRequest61();};
+ $('simInc130').oninput=update;$('simOut130').oninput=update;$('simReset130').onclick=()=>{$('simInc130').value=0;$('simOut130').value=0;update();};$('simTalk130').onclick=startScenario130;
+}
+function scenarioTask130(id){
+ const p=OFFICE73[id],lane=p.lane,points=homeExit84(id,lane),dest={atlas:[-7.65,0,24.85],nexus:[-6.65,0,27.55],vega:[-8.65,0,27.55]}[id];
+ const z=dest[2];points.push([lane,0,27.15],[-3.1,0,27.15],[-5.15,0,27.15],[-5.15,0,z],dest);
+ const path=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[2]-points[i-1][2])>.01);
+ return {id,points:path,duration:Math.max(6,routeLength82(path)/2.4)+1.2,endYaw:id==='atlas'?0:Math.PI,endStand:id==='atlas'?1:0};
+}
+function startScenario130(){
+ if(!ai6Model)return;const turns=scenarioTurns130(ai6Model,sim130.inc,sim130.out),wantsVoice=$('meetingVoice72').checked,voice=wantsVoice?voice72():null;
+ closeDrawer80(false);startOutput6('Strategy Room · Szenariobesprechung (Simulation)');ai6Mode='private';if(phase73!=='office')setPhase73('office',true);
+ eventRun110=null;const origins={...officePoses82},ids=['atlas','nexus','vega'],tasks=Object.fromEntries(ids.map(a=>[a,scenarioTask130(a)])),outbound=Object.fromEntries(Object.entries(tasks).map(([a,t])=>{const b=origins[a]?.back;if(b?.length>1)return [a,{...t,points:b.concat(t.points.slice(1)),duration:t.duration+routeLength82(b)/2}];return [a,t];})),motion=motionEnabled4()&&!!room61.ctx;
+ const q=private120={id:'vega',token:++privateEpoch120,tasks,outbound,origins,stage:'go',at:Date.now(),timer:null,index:0,turns,voice,motion,scenario:true};
+ if(voice==='neural'){unlock92();prepare92(turns[0]).catch(()=>{});}else if(voice&&motion){try{const u=new SpeechSynthesisUtterance('Das Team trifft sich im Strategy Room.');u.voice=voice73('atlas')||voice;u.lang='de-DE';window.speechSynthesis.speak(u);}catch{}}
+ meetingQueue72=turns;meetingIndex72=0;cameraMode120='overview';cameraButtons120();cameraPref731(false);room61.follow=false;room61.aim=ROOMS130.strategy.aim.slice();room61.targetYaw=.18;room61.targetDistance=14.5;room61.targetElev=.62;
+ $('ai6Progress').hidden=false;$('ai6ProgressFill').style.width='0%';$('br61Stop').hidden=false;$('br61All').hidden=false;$('ai6Stop').hidden=false;$('ai6Skip').hidden=false;$('br61Status').textContent='Team · Auf dem Weg zum Strategy Room';$('br61Details').hidden=false;
+ q.timer=setTimeout(()=>{if(private120!==q)return;q.stage='talk';q.at=Date.now();privateStep120(q);},motion?Math.max(...Object.values(outbound).map(t=>t.duration))*1000:0);roomRequest61();
+}
+function visitorHTML130(id){
+ const a=ai6Model.agents[id],p=PROFILE120[id];return '<div class="profile120"><div>'+avatar6(id)+'</div><h3>'+TEAM6[id].name+' · '+esc(p.title)+'</h3><p>'+esc(a.message)+'</p><div class="mode120"><button type="button" id="visitAnalysis130">Analyse</button><button type="button" id="visitSpeak130">▶ Sprechen lassen</button>'+(id==='atlas'?'<button type="button" id="visitBoard130">Executive Board</button><button type="button" id="visitStrategy130">Strategy Room</button>':'<button type="button" id="visitPrivate130">Einzelgespräch mit ATLAS</button>')+'</div></div>';
+}
+function visitorTarget130(id){
+ if(id==='aisle')return {x:-1.18,z:23.0,yaw:0,door:[-1.18,23.0],aisle:true};
+ if(ROOMS130[id]){const r=ROOMS130[id],side=Math.sign(r.door[0]);return {x:r.visit[0],z:r.visit[1],yaw:-side*Math.PI/2,door:r.door};}
+ const o=OFFICE73[id];if(!o)return null;const p=o.p,side=Math.sign(p[0]),z=id==='atlas'?7.4:p[2]-1.27;
+ return {x:id==='atlas'?-5.1:side*5.8,z,yaw:-side*Math.PI/2,door:[side*3.1,z],agent:id};
+}
+function travelVisitor130(id){
+ const dest=visitorTarget130(id);if(!dest||phase73!=='office'||visitorRoute130)return;
+ if(cameraMode120!=='visitor')setCamera120('visitor');
+ // Exit through the same safe side aisle, then use the unobstructed central corridor.
+ const start=[eye120.x,0,eye120.z],lane=-1.18,points=[start];
+ if(visitorStop130){points.push([visitorStop130.door[0],0,visitorStop130.door[1]],[lane,0,visitorStop130.door[1]]);}
+ else if(Math.abs(eye120.x)>1.3){points.push([lane,0,eye120.z]);}
+ points.push([lane,0,dest.door[1]],[dest.door[0],0,dest.door[1]],[dest.x,0,dest.z]);
+ const clean=points.filter((p,i)=>!i||Math.hypot(p[0]-points[i-1][0],p[2]-points[i-1][2])>.02);
+ visitorRoute130={points:clean,start:null,duration:Math.max(800,routeLength82(clean)*230),dest,id};visitorStop130=null;
+ if(!motionEnabled4()||!room61.ctx){eye120={x:dest.x,z:dest.z,yaw:dest.yaw};visitorRoute130=null;visitorStop130=dest.aisle?null:dest;cameraEye120();if(dest.agent)route80('visitor130',dest.agent);}
+ roomRequest61();
+}
+function visitorTick130(ts){
+ const q=visitorRoute130;if(!q)return;if(q.start===null)q.start=ts;const f=clamp73((ts-q.start)/q.duration,0,1),v=routeSample73(q.points,smooth73(f));eye120={x:v.p[0],z:v.p[2],yaw:f>.88?turn73(v.yaw+Math.PI,q.dest.yaw,smooth73((f-.88)/.12)):v.yaw+Math.PI};cameraEye120();
+ if(f===1){visitorRoute130=null;visitorStop130=q.dest.aisle?null:q.dest;eye120.yaw=q.dest.yaw;cameraEye120();if(q.dest.agent)route80('visitor130',q.dest.agent);}
+}
+
 function boardCurrent120(){if(!boardCache120)boardCache120=boardData120(state,mkey(),boardMode120);return boardCache120;}
 function boardHTML120(){
  const b=boardCurrent120();return '<div class="monitorShell110"><div class="monitorHeader110"><span>ATLAS · '+esc(monthName(mkey()))+'</span><strong>'+esc(b.title)+'</strong></div><div class="mode120">'+[['month','Monat'],['year','Jahresvergleich'],['saving','Sparen'],['alerts','Hinweise']].map(([id,t])=>'<button type="button" data-board120="'+id+'" aria-pressed="'+(boardMode120===id)+'">'+t+'</button>').join('')+'</div><div class="monitorKpis110">'+b.entries.map(e=>'<button type="button" data-monitor-view="'+e.view+'"><small>'+esc(e.label)+'</small><strong>'+esc(euro(e.value/100))+'</strong></button>').join('')+'</div>'+(b.notes?'<ul>'+b.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+'<p class="note">'+esc(b.note)+'</p><button id="boardPresent120" type="button">▶ ATLAS präsentiert</button></div>';
@@ -2190,8 +2301,8 @@ function boardPoses120(now,motion){
 }
 function cameraEye120(){const a=eye120.yaw;room61.targetYaw=a;room61.targetElev=0;room61.targetDistance=1.5;room61.aim=[eye120.x-Math.sin(a)*1.5,1.57,eye120.z-Math.cos(a)*1.5];}
 function setCamera120(mode,id){
- cameraMode120=mode;lastCamera120=0;cinemaIndex120=0;if(id&&TEAM6[id])director120=id;cameraPref731(false);cancelShot71();room61.follow=mode==='meeting';if(mode==='overview'){roomOverview61();}
- else if(mode==='visitor'){eye120={x:-1.05,z:16.5,yaw:0};cameraEye120();}
+ cameraMode120=mode;if(mode!=='visitor'){visitorRoute130=null;visitorStop130=null;}lastCamera120=0;cinemaIndex120=0;if(id&&TEAM6[id])director120=id;cameraPref731(false);cancelShot71();room61.follow=mode==='meeting';if(mode==='overview'){roomOverview61();}
+ else if(mode==='visitor'){visitorRoute130=null;visitorStop130=null;eye120={x:-1.18,z:34.5,yaw:0};cameraEye120();}
  else if(mode==='board'){room61.aim=[-7.45,2.15,1.6];room61.targetYaw=.12;room61.targetElev=.20;room61.targetDistance=6.9;}
  else updateCamera120(1,true);
  cameraButtons120();roomRequest61();
@@ -2201,16 +2312,17 @@ function cameraButtons120(){
 }
 function updateCamera120(ts,force=false){
  if(room61.drag||travelling73()||!officeInView731)return;
+ if(cameraMode120==='visitor'){visitorTick130(ts);return;}
  if(cameraMode120==='director'&&phase73==='office'&&(force||ts-lastCamera120>320)){
-  const p=officePoses82[director120]?.p||OFFICE73[director120].p;room61.aim=[p[0],1.2,p[2]];room61.targetYaw=.26;room61.targetDistance=8.3;room61.targetElev=.42;lastCamera120=ts;
+  const pose=officePoses82[director120],p=pose?.p||OFFICE73[director120].p;room61.aim=[p[0],1.2,p[2]];room61.targetYaw=pose?.walk>.1?pose.yaw+Math.PI:.26;room61.targetDistance=pose?.walk>.1?7.3:8.3;room61.targetElev=.42;lastCamera120=ts;
  }else if(cameraMode120==='cinema'&&phase73==='office'&&(force||ts-lastCamera120>7500)){
- const shots=[[[0,1.05,12.15],.26,39.5,.72],[[-7.7,1.05,5.6],.15,16,.65],[[7.7,1.1,5.5],-.12,15,.55],[[-8,1,20.1],.32,14,.62],[[8.1,1,20.5],-.22,14,.62]];const q=shots[cinemaIndex120++%shots.length];[room61.aim,room61.targetYaw,room61.targetDistance,room61.targetElev]=q;lastCamera120=ts;
+ const shots=[[[0,.55,20.5],.57,54,.72],...Object.values(ROOMS130).map((r,i)=>[r.aim,i%2?-.18:.22,15,.58])];const q=shots[cinemaIndex120++%shots.length];[room61.aim,room61.targetYaw,room61.targetDistance,room61.targetElev]=q;lastCamera120=ts;
  }else if(cameraMode120==='meeting'&&phase73==='meeting'&&(force||ts-lastCamera120>4600)){
  const id=room61.active;if(id){const p=BR61.locations[id];room61.aim=[7.8,1.55,4.55];room61.targetYaw=id==='vega'||id==='orion'?-.35:id==='nexus'||id==='sentinel'?.35:0;room61.targetDistance=cinemaIndex120++%2?10.7:13.0;room61.targetElev=.49;}else {room61.aim=[7.7,1.1,5.1];room61.targetDistance=12.1;room61.targetYaw=0;room61.targetElev=.54;}lastCamera120=ts;
  }
 }
 function visitorMove120(delta,turn=0){
- if(cameraMode120!=='visitor'||phase73!=='office')return;eye120.yaw+=turn;eye120.x=clamp73(eye120.x-Math.sin(eye120.yaw)*delta,-1.25,1.25);eye120.z=clamp73(eye120.z-Math.cos(eye120.yaw)*delta,3,21);cameraEye120();roomRequest61();
+ if(cameraMode120!=='visitor'||phase73!=='office'||visitorRoute130)return;eye120.yaw+=turn;if(!visitorStop130){eye120.x=clamp73(eye120.x-Math.sin(eye120.yaw)*delta,-1.25,-.85);eye120.z=clamp73(eye120.z-Math.cos(eye120.yaw)*delta,3,35.2);}cameraEye120();roomRequest61();
 }
 function privateStop120(){if(boardRun120){clearTimeout(boardRun120.timer);boardRun120=null;}if(!private120)return;clearTimeout(private120.timer);private120=null;privateEpoch120++;officeLast82=null;}
 function privatePoses120(now,motion){
@@ -2218,8 +2330,8 @@ function privatePoses120(now,motion){
  officePoses82=Object.fromEntries(Object.keys(TEAM6).map(id=>{
  const o=OFFICE73[id],task=(q.stage==='back'?q.tasks:q.outbound)[id],home={p:o.p,yaw:o.yaw,stand:0,walk:0,work:true,dist:0};if(!task)return [id,q.origins[id]?{...q.origins[id],walk:0,social:false}:home];
  if(q.stage==='back'){if(!motion||elapsed>=task.duration)return [id,home];return [id,eventPose110(task,task.duration+1+elapsed,task.duration,task.duration+1,'Gespräch beendet',id===q.id?1:0)];}
- if(q.stage==='talk'||!motion||elapsed>=task.duration){return [id,{...eventPose110(task,task.duration+1,task.duration,9999,'Einzelgespräch',id===q.id?1:0),socialTalk:room61.active===id}];}
- return [id,eventPose110(task,elapsed,task.duration,9999,'Zum Einzelgespräch',id===q.id?1:0)];
+ if(q.stage==='talk'||!motion||elapsed>=task.duration){return [id,{...eventPose110(task,task.duration+1,task.duration,9999,q.scenario?'Szenarioanalyse':'Einzelgespräch',id===q.id?1:0),socialTalk:room61.active===id}];}
+ return [id,{...eventPose110(task,elapsed,task.duration,9999,q.scenario?'Zum Strategy Room':'Zum Einzelgespräch',id===q.id?1:0),activity:q.scenario?'Zum Strategy Room':'Zum Einzelgespräch'}];
  }));return true;
 }
 function startPrivate120(id){
@@ -2273,6 +2385,8 @@ function openMonitor110(id){if(TEAM6[id])route80('monitor110',id);}
 
 function refresh80(){
  if(!agent80||!ai6Model)return;
+ if(view80==='strategy130'){$('strategy130').innerHTML=scenarioHTML130();bindScenario130();}
+ if(view80==='visitor130'&&TEAM6[agent80]){const id=agent80;$('visitor130').innerHTML=visitorHTML130(id);$('visitAnalysis130').onclick=()=>route80(AGENT80[id].items[0][0],id);$('visitSpeak130').onclick=()=>{closeDrawer80(false);individual6(id);speak6();};if(id==='atlas'){$('visitBoard130').onclick=()=>route80('board120','atlas');$('visitStrategy130').onclick=()=>route80('strategy130','atlas');}else $('visitPrivate130').onclick=()=>startPrivate120(id);}
  if(view80==='board120'){$('board120').innerHTML=boardHTML120();$('boardPresent120').onclick=boardPresent120;}
  if(view80==='profile120'&&TEAM6[agent80]){const p=PROFILE120[agent80];$('profile120').innerHTML='<div class="profile120">'+avatar6(agent80)+'<h3>'+esc(p.title)+'</h3><p>'+esc(p.habit)+'</p><p class="note">'+esc(PERSONAL90[agent80].style)+'</p><button id="followAgent120" type="button">Kamera folgt '+TEAM6[agent80].name+'</button></div>';$('followAgent120').onclick=()=>{const id=agent80;closeDrawer80(false);setCamera120('director',id);};}
  if(view80==='monitor110'&&TEAM6[agent80])$('monitor110').innerHTML=monitorHTML110(state,mkey(),agent80);
@@ -2280,14 +2394,14 @@ function refresh80(){
  $('drawerRole80').textContent=t?AGENT80[agent80].title: 'FINANZBLICK';
  $('drawerTitle80').textContent=t?t.name:AGENT80[agent80].title;
  $('drawerTabs80').innerHTML=AGENT80[agent80].items.map(([v,l])=>'<button type="button" data-route80="'+v+'" aria-pressed="'+(view80===v)+'">'+esc(l)+'</button>').join('');
- box.hidden=!t||['monitor110','board120','profile120'].includes(view80);
+ box.hidden=!t||['monitor110','board120','profile120','strategy130','visitor130'].includes(view80);
  if(t){const wasOpen=box.querySelector('details')?.open;box.style.setProperty('--ac',t.color);box.innerHTML='<div class="briefTop80">'+avatar6(agent80)+'<div><small>'+esc(monthName(mkey()))+'</small><p>'+esc(a.message)+'</p></div></div><details '+(wasOpen?'open':'')+'><summary>Analyse & Gedächtnis</summary><ul>'+a.details.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><p>'+esc(ai6Model.intel100.memories[agent80].text)+'</p>'+memoryRows100(ai6Model.intel100.memories[agent80])+'</details><div class="agentActions921">'+(agent80==='nexus'||agent80==='vega'?'<button type="button" class="primary" id="booking921">＋ '+(agent80==='nexus'?'Einnahme erfassen':'Ausgabe erfassen')+'</button>':'')+'<button type="button" id="read80">▶ Agent sprechen lassen</button>'+(agent80!=='atlas'?'<button type="button" id="privateStart120">Einzelgespräch mit ATLAS</button>':'')+'</div>'+insightCards100(agent80); if(agent80==='nexus'||agent80==='vega')$('booking921').onclick=()=>openTx(agent80==='nexus'?'income':'expense'); if(agent80!=='atlas')$('privateStart120').onclick=()=>startPrivate120(agent80);$('read80').onclick=()=>{const id=agent80;closeDrawer80(false);individual6(id);speak6();};}
  $('ai6Team').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.agent===agent80)));
 }
 function closeDrawer80(restore=true){
  if(!agent80)return;
  if(agent80==='settings'){if(!ai6Speech)stop92();try{window.speechSynthesis?.cancel()}catch{}}
- agent80=null;view80=null;hqView7='dashboard';hqGroup7='home';$('drawer80').hidden=true;document.body.classList.remove('drawer-open80');$('ai6Team').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));if(phase73==='office'&&!travelling73()){consumeOffice731();roomOverview61();}roomRequest61();if(restore&&focus80?.isConnected)focus80.focus({preventScroll:true});
+ agent80=null;view80=null;hqView7='dashboard';hqGroup7='home';$('drawer80').hidden=true;document.body.classList.remove('drawer-open80');$('ai6Team').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));if(phase73==='office'&&!travelling73()){consumeOffice731();if(cameraMode120!=='visitor')roomOverview61();}roomRequest61();if(restore&&focus80?.isConnected)focus80.focus({preventScroll:true});
 }
 function route80(v,id){
  if(!AGENT80[id]?.items.some(a=>a[0]===v))return;
@@ -2298,11 +2412,11 @@ function route80(v,id){
  $('drawerContent80').querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===v));
  if(v==='reports'){selectReport52('year');renderReports()}if(v==='projection7')renderEtf51();if(v==='settings'){renderVoice73();renderNeural92();}
  refresh80();$('drawerScroll80').scrollTop=0;
- if(v==='board120'){setCamera120('board');}else if(v==='monitor110')aimMonitor110(id);else if((change||fromMonitor)&&TEAM6[id]&&phase73==='office'&&!travelling73()){if(officeCamera731)cameraPref731(false);shot71('portrait',id);}
+ if(v==='strategy130'){roomArea85('strategy');}else if(v==='visitor130'){/* retain visitor perspective */}else if(v==='board120'){setCamera120('board');}else if(v==='monitor110')aimMonitor110(id);else if((change||fromMonitor)&&TEAM6[id]&&phase73==='office'&&!travelling73()){if(officeCamera731)cameraPref731(false);shot71('portrait',id);}
  roomRequest61();
  if(change)$('close80').focus({preventScroll:true});
 }
-function openAgent80(id){if(TEAM6[id])route80(AGENT80[id].items[0][0],id)}
+function openAgent80(id){if(TEAM6[id])route80(cameraMode120==='visitor'?'visitor130':AGENT80[id].items[0][0],id)}
 function init80(){
  const dc=$('drawerContent80');$('brief80').addEventListener('click',handleInsights100);
  document.querySelectorAll('.view:not(#dashboard)').forEach(e=>dc.append(e));
@@ -2310,16 +2424,16 @@ function init80(){
  section('overview80').append(document.querySelector('.hq-primary7'),document.querySelector('.hq-more7'),$('recentTx').closest('section'));
  const monitor=section('monitor110');monitor.addEventListener('click',e=>{const b=e.target.closest('[data-monitor-view]');if(b)navigate7(b.dataset.monitorView);});
  const board=section('board120');board.addEventListener('click',e=>{const b=e.target.closest('[data-board120]'),v=e.target.closest('[data-monitor-view]');if(b){boardMode120=b.dataset.board120;boardCache120=null;refresh80();roomRequest61();}else if(v)navigate7(v.dataset.monitorView);});
- section('profile120');
+ section('profile120');section('strategy130');section('visitor130');
  const meeting=section('meeting80');meeting.append(document.querySelector('.discuss72'),$('ai6Output'),document.querySelector('.memory72'),document.querySelector('details.ai6-notice'),document.querySelector('p.ai6-notice'),$('holoPanel71'),$('br61Live'));
  const cam=section('camera80');cam.append($('br61Controls'),$('officeStatus731'));
  const modes=document.createElement('div');modes.className='cameraModes120';modes.innerHTML='<h3>Kameraperspektive</h3><div class="mode120">'+[['overview','Übersicht'],['director','Director'],['visitor','Besucher'],['cinema','Cinematic'],['meeting','Meeting']].map(([id,t])=>'<button id="cam120'+id+'" type="button">'+t+'</button>').join('')+'</div><label>Agent für Director Mode<select id="directorSelect120">'+Object.keys(TEAM6).map(id=>'<option value="'+id+'">'+TEAM6[id].name+'</option>').join('')+'</select></label>';cam.append(modes);
  for(const id of ['overview','director','visitor','cinema','meeting'])$('cam120'+id).onclick=()=>{closeDrawer80(false);setCamera120(id,$('directorSelect120').value);if(id==='meeting'&&phase73==='office')meeting6();};
- const visitor=document.createElement('div');visitor.id='visitor120';visitor.hidden=true;visitor.innerHTML='<button id="vleft120" type="button" aria-label="Nach links schauen">↶</button><button id="vforward120" type="button">↑ Vor</button><button id="vback120" type="button">↓ Zurück</button><button id="vright120" type="button" aria-label="Nach rechts schauen">↷</button><button id="vexit120" type="button">Übersicht</button>';$('stage72').append(visitor);$('vleft120').onclick=()=>visitorMove120(0,-.32);$('vright120').onclick=()=>visitorMove120(0,.32);$('vforward120').onclick=()=>visitorMove120(1);$('vback120').onclick=()=>visitorMove120(-1);$('vexit120').onclick=()=>setCamera120('overview');cameraButtons120();
- const links85=document.createElement('div');links85.className='br61-control-group';for(const [id,title] of [['executive','Atlas-Büro'],['conference','Konferenzraum'],['kitchen','Kaffeeküche'],['lounge','Lounge']]){const btn=document.createElement('button');btn.type='button';btn.textContent=title;btn.onclick=()=>{closeDrawer80();roomArea85(id);};links85.append(btn);}cam.append(links85);
+ const visitor=document.createElement('div');visitor.id='visitor120';visitor.hidden=true;visitor.innerHTML='<button id="vleft120" type="button" aria-label="Nach links schauen">↶</button><button id="vforward120" type="button">↑ Vor</button><button id="vback120" type="button">↓ Zurück</button><button id="vright120" type="button" aria-label="Nach rechts schauen">↷</button><select id="visitorDest130" aria-label="Besuchsziel"><option value="">Ziel wählen</option><option value="aisle">Hauptgang</option>'+Object.entries(ROOMS130).map(([id,r])=>'<option value="'+id+'">'+r.label+'</option>').join('')+Object.keys(TEAM6).map(id=>'<option value="'+id+'">'+TEAM6[id].name+'</option>').join('')+'</select><button id="vgo130" type="button">Los</button><button id="vexit120" type="button">Übersicht</button>';$('stage72').append(visitor);$('vleft120').onclick=()=>visitorMove120(0,-.32);$('vright120').onclick=()=>visitorMove120(0,.32);$('vforward120').onclick=()=>visitorMove120(1);$('vback120').onclick=()=>visitorMove120(-1);$('vexit120').onclick=()=>setCamera120('overview');$('vgo130').onclick=()=>travelVisitor130($('visitorDest130').value);cameraButtons120();
+ const links85=document.createElement('div');links85.className='br61-control-group';for(const [id,{label:title}] of Object.entries(ROOMS130)){const btn=document.createElement('button');btn.type='button';btn.textContent=title;btn.onclick=()=>{closeDrawer80();if(id==='strategy')route80('strategy130','atlas');else roomArea85(id);};links85.append(btn);}cam.append(links85);
  const dock=document.createElement('div');dock.id='dock80';dock.append($('ai6Team'));$('dashboard').append(dock);
- const tools=document.createElement('div');tools.id='officeTools80';tools.innerHTML='<button type="button" id="protocol80">Protokoll</button><button type="button" id="camera80btn">Raum &amp; Kamera</button>';dock.append(tools);
- $('protocol80').onclick=()=>route80('meeting80','meeting');$('camera80btn').onclick=()=>route80('camera80','meeting');
+ const tools=document.createElement('div');tools.id='officeTools80';tools.innerHTML='<button type="button" id="protocol80">Protokoll</button><button type="button" id="camera80btn">Raum &amp; Kamera</button><button type="button" id="strategy130btn">Strategy Room</button>';dock.append(tools);
+ $('strategy130btn').onclick=()=>route80('strategy130','atlas');$('protocol80').onclick=()=>route80('meeting80','meeting');$('camera80btn').onclick=()=>route80('camera80','meeting');
  $('close80').onclick=()=>closeDrawer80();$('drawerTabs80').addEventListener('click',e=>{const b=e.target.closest('[data-route80]');if(b)route80(b.dataset.route80,agent80)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('drawer80').hidden&&!document.querySelector('.modal.open'))closeDrawer80()});
  const oldMeeting=meeting6;meeting6=function(...args){closeDrawer80(false);if(cameraMode120!=='meeting'){cameraMode120='overview';cameraButtons120();}return oldMeeting(...args)};
